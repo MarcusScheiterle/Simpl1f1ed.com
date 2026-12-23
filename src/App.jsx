@@ -10,6 +10,7 @@ import Hours from "./Hours";
 import Cost from "./Cost";
 import Worlds from "./Worlds";
 import Titles from "./Titles";
+import Pictures from "./Pictures";
 import cost from "./data/cost.json";
 import finished from "./data/finished.json";
 import gta from "./data/gta.json";
@@ -87,8 +88,9 @@ export default function App() {
         <Bg id="end" />
         <h2>It counted.</h2>
         <p>Xbox history from <a href={profile.source}>TrueAchievements</a>, the Xbox profile, Steam and stat trackers, read on {day(profile.readOn)}.</p>
-        <p>This is a personal, non-commercial fan site. It is not official, and none of the companies named here endorse, sponsor or are affiliated with it. Pictures and rank icons come from the games, not from this account, and belong to the games’ makers. Minecraft, Roblox, Forza Horizon and the Ubisoft games are shown as patterns made for this site instead of their artwork.</p>
+        <p>This is a personal, non-commercial fan site. It is not official, and none of the companies named here endorse, sponsor or are affiliated with it. Pictures and rank icons come from the games, not from this account, and belong to the games’ makers.</p>
         <div className="credits">
+          <Pictures />
           <p>Simpl1f1ed.com was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
           <p>Halo, State of Decay and other Xbox Game Studios titles © Microsoft Corporation. Simpl1f1ed.com was created under Microsoft’s “<a href="https://www.xbox.com/en-US/developers/rules">Game Content Usage Rules</a>” using assets from those games, and it is not endorsed by or affiliated with Microsoft.</p>
           <p>Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p>
