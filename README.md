@@ -3,7 +3,7 @@
 Years of gaming in one page: hours, ranks, achievements and what it all cost. Built with React and Vite, hosted on Firebase.
 
 - `npm install`, then `npm start` to work on it and `npm run build` to build into `build/`.
-- Merging to `main` deploys to Firebase Hosting.
+- Merging to `main` deploys to Firebase Hosting once the `FIREBASE_SERVICE_ACCOUNT_SIMPL1F1ED_MEMORIES` repository secret is added. Until then it only checks that the site builds.
 
 ## Updating the numbers
 
