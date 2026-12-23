@@ -17,7 +17,7 @@ export const TRIANGLES = [
 ];
 
 // Pieces with a named picture; the rest are named by their place in the logo.
-const PICTURES = { "Rainbow Six Siege": "siege", Minecraft: "minecraft", Roblox: "roblox" };
+const PICTURES = { "Rainbow Six Siege": "siege-art", Minecraft: "minecraft-art", Roblox: "roblox-art" };
 
 const TINTS = ["#ff8159", "#efc59a", "#7fb4b3", "#d9694a", "#f3dcc0", "#5b9594"];
 
