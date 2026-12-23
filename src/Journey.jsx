@@ -67,7 +67,7 @@ export default function Journey({ story, milestones }) {
     <section id="years" aria-label="Year by year">
       <div ref={ref} className="journey" style={{ height: `${story.length * 55 + 45}vh` }}>
         <div className="stage">
-          <Shards years={story.map((s) => s.year)} at={calm() ? at : p * last} />
+          <Shards years={story.map((s) => s.behind ?? s.year)} at={calm() ? at : p * last} />
           <div className="tale" key={now.year}>
             <h2 aria-label={String(now.year)}>{[...String(now.year)].map((d, i) => <span key={i} style={{ "--i": i }}>{d}</span>)}</h2>
             <p className="score"><b>{num(score)}</b> gamerscore{at < last ? " reached" : " today"}</p>
