@@ -9,7 +9,7 @@ export default function Pictures() {
       {pictures.map((p, i) => (
         <React.Fragment key={p.source}>
           {i > 0 && "; "}
-          {p.games.join(" and ")}, “<a href={p.source}>{p.title}</a>” by {p.by}, <a href={p.licenseUrl}>{p.license}</a>
+          {p.game}, “<a href={p.source}>{p.title}</a>” by {p.by}, <a href={p.licenseUrl}>{p.license}</a>
         </React.Fragment>
       ))}.
     </p>

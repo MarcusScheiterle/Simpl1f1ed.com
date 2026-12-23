@@ -3,7 +3,7 @@ import Bg from "./Bg";
 import Seasons from "./Seasons";
 
 const image = (id) => `${import.meta.env.BASE_URL}ranks/${id}.webp`;
-const BEHIND = { "Marvel Rivals": "rivals", Valorant: "valorant", "Rainbow Six Siege": "siege" };
+const BEHIND = { "Marvel Rivals": "rivals", Valorant: "valorant", "Rainbow Six Siege": "siege-stage" };
 export default function Ranks({ ranked, top, levels, peaks }) {
   const [game, setGame] = useState(0);
   return (

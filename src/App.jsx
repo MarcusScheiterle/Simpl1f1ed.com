@@ -88,11 +88,12 @@ export default function App() {
         <Bg id="end" />
         <h2>It counted.</h2>
         <p>Xbox history from <a href={profile.source}>TrueAchievements</a>, the Xbox profile, Steam and stat trackers, read on {day(profile.readOn)}.</p>
-        <p>This is a personal, non-commercial fan site. It is not official, and none of the companies named here endorse, sponsor or are affiliated with it. Pictures and rank icons come from the games, not from this account, and belong to the games’ makers.</p>
+        <p>This is a personal, non-commercial fan site. It is not official, and none of the companies named here endorse, sponsor or are affiliated with it. Unless credited below, pictures and rank icons come from the games, not from this account, and belong to the games’ makers.</p>
         <div className="credits">
           <Pictures />
           <p>Simpl1f1ed.com was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
-          <p>Halo, State of Decay and other Xbox Game Studios titles © Microsoft Corporation. Simpl1f1ed.com was created under Microsoft’s “<a href="https://www.xbox.com/en-US/developers/rules">Game Content Usage Rules</a>” using assets from those games, and it is not endorsed by or affiliated with Microsoft.</p>
+          <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+          <p>Halo, State of Decay, Forza Horizon and other Xbox Game Studios titles © Microsoft Corporation. Simpl1f1ed.com was created under Microsoft’s “<a href="https://www.xbox.com/en-US/developers/rules">Game Content Usage Rules</a>” using assets from those games, and it is not endorsed by or affiliated with Microsoft.</p>
           <p>Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p>
           <p>This website is not endorsed by or affiliated with EA or its licensors.</p>
           <p>Grand Theft Auto and Red Dead Redemption © Rockstar Games and Take-Two Interactive. Overwatch © Blizzard Entertainment. Warframe © Digital Extremes. Phasmophobia © Kinetic Games. Rust and Garry’s Mod © Facepunch Studios. Dead by Daylight © Behaviour Interactive. All other games, names and icons © their owners.</p>
