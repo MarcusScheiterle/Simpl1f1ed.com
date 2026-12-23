@@ -1,0 +1,32 @@
+{
+  "online": 1049,
+  "hours": 955,
+  "words": "",
+  "stops": [
+    ["2013-09-21", "Welcome to Los Santos", "The first achievement, on Xbox 360, four days after release."],
+    ["2013-09-28", "To Live or Die in Los Santos", "The Big One and the final mission, both on the same day. The story took one week."],
+    ["2013-10-01", "Off the Plane", "GTA Online opens. The character is made that day, and the introduction is finished too."],
+    ["2013-12-23", "Above the Law", "Rank 50 and Rank 100 in GTA Online, two days before Christmas."],
+    ["2015-03-20", "Can’t Touch This", "The first heist set up, and a finale finished without taking any damage."],
+    ["2015-03-27", "A Lot of Cheddar", "$200 million spent across Michael, Franklin and Trevor."],
+    ["2016-06-04", "Welcome to Los Santos, again", "The first achievements on Xbox One. Nine of them in a day."],
+    ["2016-09-20", "Dead Presidents", "The Fleeca Job and The Pacific Standard Job. The Humane Labs Raid follows a day later."],
+    ["2017-12-20", "Above the Law, again", "The Rank 100 achievement again, this time on Xbox One, almost four years to the day after the first."],
+    ["2017-12-23", "The Doomsday Scenario", "All three acts of The Doomsday Heist, done in four days."],
+    ["2019-07-18", "Mastermind", "25 platinum medals across the heists. Fewer than 2% of players have it."],
+    ["2022-09-30", "Rank 1,040", "The last rank up on Rockstar’s record, nine years after the character was made."],
+    ["2026-12-22", "Still first on the list", "The most recently played game on the Xbox profile, thirteen years on."]
+  ],
+  "miles": 21014,
+  "record": [
+    ["Rank 1,040", "in GTA Online"],
+    ["11 h 12 min", "longest single session"],
+    ["249 mph", "fastest in a car, in an Adder"],
+    ["5,364 ft", "longest wheelie"],
+    ["183", "races won"],
+    ["5,282", "times wanted by the police"],
+    ["315", "deaths by falling"],
+    ["Los Santos Rock Radio", "favourite station"]
+  ],
+  "footnote": "Rockstar’s record also says $93.4 billion earned. That is most likely left over from the first months of GTA Online, when cheaters handed huge sums to other players. Rockstar called it counterfeit GTA$ and began removing it in January 2014. Most of it was reset, and it never amounted to anything."
+}

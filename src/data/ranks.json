@@ -1,0 +1,106 @@
+{
+ "ranked": [
+  {"game": "Apex Legends", "rank": "Apex Predator", "icon": "ap-predator-498", "where": "#498 in Arenas"},
+  {"game": "Splitgate", "rank": "Master IV", "icon": "sg-master-4", "where": "Top 10 in the world"},
+  {"game": "Marvel Rivals", "rank": "Celestial 3", "icon": "mr-celestial", "where": "PC"},
+  {"game": "Rocket League", "rank": "Champion II", "icon": "rl-champion-2", "where": "2v2"},
+  {"game": "Valorant", "rank": "Diamond 2", "icon": "va-diamond-2", "where": "PC"},
+  {"game": "Rainbow Six Siege", "rank": "Diamond V", "icon": "r6-diamond-5", "where": "Xbox"},
+  {"game": "Overwatch", "rank": "Diamond", "icon": "ow-diamond", "where": "Support", "also": {"icon": "ow-platinum", "text": "Platinum in Damage and Tank"}}
+ ],
+ "top": [
+  {"share": 1, "game": "Splitgate", "did": "500,000 damage dealt", "icon": "top-splitgate"},
+  {"share": 2, "game": "No Man’s Sky", "did": "Reached the center of the galaxy in Permadeath", "icon": "top-nms"},
+  {"share": 2.2, "game": "Apex Legends", "did": "674,764 damage in Arenas", "icon": "top-apex", "more": "Top 3.3% in kills, top 6% in wins"},
+  {"share": 3, "game": "Marvel Rivals", "did": "436 matches as Moon Knight", "icon": "top-rivals"},
+  {"share": 3.4, "game": "Rocket League", "did": "Every achievement unlocked", "icon": "top-rl"},
+  {"share": 5, "game": "Warframe", "did": "10 Raknoids destroyed from the air", "icon": "top-warframe"},
+  {"share": 6, "game": "Titanfall 2", "did": "Top 3 on the Gauntlet scoreboard", "icon": "top-titanfall", "more": "Top 9% for finishing on Master"},
+  {"share": 7, "game": "ARK: Survival Evolved", "did": "Tamed every creature on the ARK", "icon": "top-ark"},
+  {"share": 10, "game": "SMITE", "did": "Penta kill", "icon": "top-smite"},
+  {"share": 10, "game": "Grand Theft Auto V", "did": "25 platinum medals in Heists", "icon": "top-gta"},
+  {"share": 14, "game": "Halo 5: Guardians", "did": "Every mission on Legendary", "icon": "top-halo5"},
+  {"share": 26, "game": "Rainbow Six Siege", "did": "Won a round with every launch Operator", "icon": "top-siege"}
+ ],
+ "levels": [
+  {"game": "Grand Theft Auto V", "rank": "Rank 1,040", "icon": "gta-rank"},
+  {"game": "Battlefield 4", "rank": "Rank 114", "icon": "bf4-114"},
+  {"game": "Gears of War 3", "rank": "Level 100, twice", "icon": "gow3-100"},
+  {"game": "Battlefield 2042", "rank": "Level S002", "icon": "bf-s002"},
+  {"game": "The Division", "rank": "Survival Master Rank", "icon": "div-master"},
+  {"game": "PAYDAY 2: Crimewave Edition", "rank": "Infamous", "icon": "pd2-infamy"},
+  {"game": "Dead by Daylight", "rank": "Prestige III, 50", "icon": "dbd-prestige"},
+  {"game": "Halo: Reach", "rank": "Lt. Colonel", "icon": "halo-ltcol"}
+ ],
+ "peaks": [
+    {
+      "game": "Marvel Rivals",
+      "unit": "points",
+      "intro": "Celestial 3 on 24 June 2025, and again on 2 November.",
+      "total": "1,346 games, 448 MVPs, and 436 matches as Moon Knight, more than 97% of players have on that hero. One friend was there for 1,134 of those games. They won 573 of them.",
+      "seasons": [
+        ["Season 1", "", "Grandmaster 3", 4528, 114],
+        ["Season 1.5", "", "Grandmaster 2", 4632, 172],
+        ["Season 2", "", "Grandmaster 2", 4617, 213],
+        ["Season 2.5", "", "Celestial 3", 4853, 159],
+        ["Season 3", "", "Platinum 2", 4083, 3],
+        ["Season 4", "", "Platinum 3", 3989, 26],
+        ["Season 4.5", "", "Celestial 3", 4840, 147],
+        ["Season 5", "", "Diamond 1", 4410, 71],
+        ["Season 5.5", "", "Grandmaster 2", 4697, 99],
+        ["Season 6", "", "Grandmaster 2", 4627, 51],
+        ["Season 6.5", "", "Grandmaster 1", 4783, 26],
+        ["Season 7.5", "", "Diamond 2", 4350, 3]
+      ],
+      "ladder": ["Platinum 3", "Platinum 2", "Platinum 1", "Diamond 3", "Diamond 2", "Diamond 1", "Grandmaster 3", "Grandmaster 2", "Grandmaster 1", "Celestial 3"],
+      "gaps": [4, 5, 11],
+      "marks": {"0": "S1", "2": "S2", "4": "S3", "5": "S4", "7": "S5", "9": "S6", "11": "S7"}
+    },
+    {
+      "game": "Valorant",
+      "unit": "",
+      "intro": "From Silver 2 to Diamond 2, on PC.",
+      "total": "592 ranked matches and 305 wins since 2022, over about 335 hours.",
+      "seasons": [
+        ["Episode 5, Act 1", "2022", "Silver 2", 8, 47],
+        ["Episode 5, Act 2", "2022", "Platinum 1", 13, 152],
+        ["Episode 5, Act 3", "2022", "Platinum 2", 14, 16],
+        ["Episode 6, Act 1", "2023", "Platinum 1", 13, 47],
+        ["Episode 6, Act 2", "2023", "Platinum 1", 13, 17],
+        ["Episode 6, Act 3", "2023", "Platinum 2", 14, 11],
+        ["Episode 7, Act 1", "2023", "Platinum 1", 13, 107],
+        ["Episode 7, Act 2", "2023", "Platinum 1", 13, 10],
+        ["Episode 7, Act 3", "2023", "Platinum 2", 14, 13],
+        ["Episode 8, Act 1", "2024", "Platinum 1", 13, 35],
+        ["Episode 8, Act 2", "2024", "Platinum 1", 13, 12],
+        ["Episode 8, Act 3", "2024", "Platinum 2", 14, 37],
+        ["Episode 9, Act 3", "2024", "Diamond 2", 17, 39],
+        ["Season 2026, Act 3", "", "Diamond 2", 17, 30],
+        ["Season 2026, Act 6", "", "Diamond 1", 16, 8]
+      ],
+      "ladder": ["Silver 2", "Silver 3", "Gold 1", "Gold 2", "Gold 3", "Platinum 1", "Platinum 2", "Platinum 3", "Diamond 1", "Diamond 2"],
+      "gaps": [12, 13, 14],
+      "marks": {"0": "2022", "3": "2023", "9": "2024", "13": "2026"}
+    },
+    {
+      "game": "Rainbow Six Siege",
+      "unit": "MMR",
+      "intro": "Diamond V came first, playing alongside family and friends. The Xbox seasons after it follow.",
+      "total": "487 wins, 407 losses, 1.18 kills per death, clearance level 122, and every one of the game’s 48 achievements.",
+      "seasons": [["Before Operation Health", "2016", "Diamond V"], 
+        ["Operation Health", "2017", "Gold II", 3009, 31],
+        ["Operation Blood Orchid", "2017", "Gold IV", 2656, 48],
+        ["Operation White Noise", "2017", "Gold IV", 3004, 12],
+        ["Operation Chimera", "2018", "Gold IV", 2757, 14],
+        ["Operation Para Bellum", "2018", "Gold IV", 2679, 72],
+        ["Operation Grim Sky", "2018", "Platinum III", 3372, 50],
+        ["Operation Phantom Sight", "2019", "Platinum III", 3440, 49],
+        ["Operation Ember Rise", "2019", "Gold II", 2989, 28],
+        ["Operation Void Edge", "2020", "Platinum III", 3263, 10]
+      ],
+      "ladder": ["Gold IV", "Gold III", "Gold II", "Gold I", "Platinum III", "Platinum II", "Platinum I", "Diamond V"],
+      "gaps": [1, 7, 9],
+      "marks": {"0": "’16", "1": "’17", "4": "’18", "7": "’19", "9": "’20"}
+    }
+  ]
+}
