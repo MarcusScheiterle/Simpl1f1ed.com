@@ -19,7 +19,7 @@ function Strip({ story, at }) {
             <clipPath id={`y${s.year}`}><polygon points={points} /></clipPath>
             <polygon points={points} className="slot" />
             <g clipPath={`url(#y${s.year})`}>
-              <image href={`${import.meta.env.BASE_URL}years/${s.year}.webp`} x={x} y="0" width={HALF * 2} height={TALL} preserveAspectRatio="xMidYMid slice" />
+              <image href={`${import.meta.env.BASE_URL}years/${s.behind ?? s.year}.webp`} x={x} y="0" width={HALF * 2} height={TALL} preserveAspectRatio="xMidYMid slice" />
             </g>
             <polygon points={points} className="rim" />
           </g>

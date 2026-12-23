@@ -13,4 +13,4 @@ Everything shown on the page comes from the JSON files in `src/data/`. Change `r
 
 Game pictures, rank icons and names in `public/` belong to the games' makers and are not covered by this repository's license. This is an unofficial, non-commercial fan site, not endorsed by any of them. The notices are in the page footer.
 
-Minecraft, Roblox, Forza Horizon and the Ubisoft games use openly licensed photos and screenshots instead of official artwork. Each one is credited in the footer from `src/data/pictures.json`, so add an entry there when you add or change one.
+Use official imagery of each game, and leave out developer and publisher logos.
