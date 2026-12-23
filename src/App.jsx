@@ -25,6 +25,8 @@ const NOT_IN_LOGO = ["Garry’s Mod", "Stronghold Kingdoms"];
 const played = hours.games.filter((g) => !NOT_IN_LOGO.includes(g.game)).slice(0, 22).map((g) => ({ game: g.game, hours: Math.round(g.xbox + g.pc) }));
 const total = hours.totals.xbox + hours.totals.pc + hours.totals.valorant;
 const days = Math.round(total / 24);
+// Full years from the first dated achievement to the day the stats were read.
+const years = profile.readOn.slice(0, 4) - profile.since.slice(0, 4) - (profile.readOn.slice(5) < profile.since.slice(5) ? 1 : 0);
 const spent = (h) => (h >= 2 ? `${num(Math.round(h))} hours` : `${Math.round(h * 60)} minutes`);
 
 export default function App() {
@@ -44,7 +46,7 @@ export default function App() {
         <div className="split">
           <div>
             <h1>Simpl1f1ed</h1>
-            <p className="lead">Years of gaming, and this is what there is to show for them.</p>
+            <p className="lead">In honor of {years} years of gaming.</p>
             <p className="tally">{num(profile.achievements)} achievements. {num(profile.gamerscore)} gamerscore. {days} days of play.</p>
           </div>
           <Mark games={played} />
