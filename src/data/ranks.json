@@ -9,16 +9,16 @@
   {"game": "Overwatch", "rank": "Diamond", "icon": "ow-diamond", "where": "Support", "also": {"icon": "ow-platinum", "text": "Platinum in Damage and Tank"}}
  ],
  "top": [
-  {"share": 1, "game": "Splitgate", "did": "500,000 damage dealt", "icon": "sg-battle-hardened"},
-  {"share": 2, "game": "No Man’s Sky", "did": "Reached the center of the galaxy in Permadeath", "icon": "nms-live-forever"},
-  {"share": 2.2, "game": "Apex Legends", "did": "674,764 damage in Arenas", "icon": "apex-kill-leader", "more": "Top 3.3% in kills, top 6% in wins"},
+  {"share": 1, "game": "Splitgate", "did": "500,000 damage dealt", "icon": "logo-splitgate"},
+  {"share": 2, "game": "No Man’s Sky", "did": "Reached the center of the galaxy in Permadeath", "icon": "logo-nms"},
+  {"share": 2.2, "game": "Apex Legends", "did": "674,764 damage in Arenas", "icon": "logo-apex", "more": "Top 3.3% in kills, top 6% in wins"},
   {"share": 3, "game": "Marvel Rivals", "did": "436 matches as Moon Knight", "icon": "top-rivals"},
-  {"share": 3.4, "game": "Rocket League", "did": "Every achievement unlocked", "icon": "rl-super-victorious"},
+  {"share": 3.4, "game": "Rocket League", "did": "Every achievement unlocked", "icon": "logo-rl"},
   {"share": 5, "game": "Warframe", "did": "10 Raknoids destroyed from the air", "icon": "wf-exterminator"},
   {"share": 6, "game": "Titanfall 2", "did": "Top 3 on the Gauntlet scoreboard", "icon": "top-titanfall", "more": "Top 9% for finishing on Master"},
   {"share": 7, "game": "ARK: Survival Evolved", "did": "Tamed every creature on the ARK", "icon": "top-ark"},
-  {"share": 10, "game": "SMITE", "did": "Penta kill", "icon": "smite-penta"},
-  {"share": 10, "game": "Grand Theft Auto V", "did": "25 platinum medals in Heists", "icon": "gta-mastermind"},
+  {"share": 10, "game": "SMITE", "did": "Penta kill", "icon": "logo-smite"},
+  {"share": 10, "game": "Grand Theft Auto V", "did": "25 platinum medals in Heists", "icon": "logo-gta"},
   {"share": 14, "game": "Halo 5: Guardians", "did": "Every mission on Legendary", "icon": "top-halo5"},
   {"share": 26, "game": "Rainbow Six Siege", "did": "Won a round with every launch Operator", "icon": "top-siege"}
  ],
