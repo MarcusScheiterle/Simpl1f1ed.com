@@ -12,9 +12,7 @@ export default function Memorial({ journey }) {
   const at = Math.round(p * last);
   const now = journey[at];
   const first = time(journey[0].date);
-  // A memory without a date leaves the clock where it was.
-  const dated = journey.slice(0, at + 1).findLast((j) => j.date);
-  const today = useCount(time(dated.date), 1200);
+  const today = useCount(time(now.date), 1200);
 
   // Pictures load one step ahead, and stay for the fade once they have been shown.
   const loaded = useRef(new Set());
@@ -33,8 +31,8 @@ export default function Memorial({ journey }) {
     e.currentTarget.querySelectorAll("button")[to].focus({ preventScroll: true });
   };
 
-  const year = (i) => journey[i]?.date?.slice(0, 4);
-  const opens = (i) => year(i) && !journey.slice(0, i).some((j) => j.date?.slice(0, 4) === year(i));
+  const year = (i) => journey[i]?.date.slice(0, 4);
+  const opens = (i) => year(i) !== year(i - 1);
   return (
     <div ref={ref} className="memorial" style={{ height: `${last * 55 + 100}vh` }}>
       <div className="vigil">
@@ -44,9 +42,7 @@ export default function Memorial({ journey }) {
           </div>
         ))}
         <div className="told">
-          {now.date
-            ? <p className="when-was"><time dateTime={now.date} aria-label={day(now.date)}>{dateOf(today)}</time><span>Day {num(today - first + 1)}</span></p>
-            : <p className="when-was">No date on record</p>}
+          <p className="when-was"><time dateTime={now.date} aria-label={day(now.date)}>{dateOf(today)}</time><span>Day {num(today - first + 1)}</span></p>
           <div key={at}>
             <h3>{now.title}</h3>
             {now.words ? <blockquote>{now.words}</blockquote> : <p className="fact">{now.text}</p>}
@@ -55,7 +51,7 @@ export default function Memorial({ journey }) {
         <ol className="reel" onKeyDown={keys}>
           {journey.map((j, i) => (
             <li key={j.picture} className={i === at ? "here" : i < at ? "gone" : ""}>
-              <button aria-current={i === at || undefined} aria-label={`${j.date ? `${day(j.date)}: ` : ""}${j.title}`} onClick={() => go(i)}>
+              <button aria-current={i === at || undefined} aria-label={`${day(j.date)}: ${j.title}`} onClick={() => go(i)}>
                 <img src={url(`t-${j.picture}`)} alt="" loading="lazy" draggable="false" />
                 <span>{opens(i) && <><i>20</i>{year(i).slice(2)}</>}</span>
               </button>
