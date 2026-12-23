@@ -16,6 +16,9 @@ export const TRIANGLES = [
   "203.99 321.16 151.99 353.74 151.99 288.58", "151.99 288.58 151.99 353.74 99.99 321.16",
 ];
 
+// Pieces with a named picture; the rest are named by their place in the logo.
+const PICTURES = { "Rainbow Six Siege": "siege", Minecraft: "minecraft", Roblox: "roblox" };
+
 const TINTS = ["#ff8159", "#efc59a", "#7fb4b3", "#d9694a", "#f3dcc0", "#5b9594"];
 
 export default function Mark({ games }) {
@@ -43,7 +46,7 @@ export default function Mark({ games }) {
               <clipPath id={`t${i}`}><polygon points={points} /></clipPath>
               <polygon points={points} fill={TINTS[(i * 5 + Math.floor(i / 6)) % 6]} />
               <image
-                href={`${import.meta.env.BASE_URL}logo/${i}.webp`} x={x} y={y} width={Math.max(...xs) - x} height={Math.max(...ys) - y}
+                href={`${import.meta.env.BASE_URL}logo/${PICTURES[games[i].game] ?? i}.webp`} x={x} y={y} width={Math.max(...xs) - x} height={Math.max(...ys) - y}
                 preserveAspectRatio="xMidYMid slice" clipPath={`url(#t${i})`}
               />
               <polygon className="edge" points={points} fill="none" pointerEvents="all" />
