@@ -34,13 +34,7 @@ img { max-width: 100%; display: block; }
 .piece { min-height: 1.6em; margin-top: 14px; text-align: center; font-size: 18px; }
 .mark .edge { stroke: #15343b; stroke-width: 1.6; stroke-linejoin: round; }
 .mark g:hover .edge, .mark g:focus-visible .edge { stroke: var(--ink); }
-@keyframes zoom-out { 0% { transform: none; opacity: 1; } 26%, 36% { transform: scale(.68); } 62%, 72% { transform: scale(.4); opacity: 1; } 100% { transform: scale(.08); opacity: 0; } }
-@keyframes zoom-in { 0% { transform: scale(.08); opacity: 0; } 28%, 38% { transform: scale(.4); opacity: 1; } 62%, 72% { transform: scale(.68); } 100% { transform: none; } }
-@keyframes sky-high { 0% { scale: 2.4; } 13%, 18% { scale: 1.8; } 30%, 35% { scale: 1.35; } 48%, 52% { scale: 1; } 66%, 71% { scale: 1.35; } 82%, 87% { scale: 1.8; } 100% { scale: 2.4; } }
-@keyframes appear { from { opacity: 0; } }
-@keyframes linger { from { scale: 1; } to { scale: 1.09; } }
-@keyframes passed { from { transform: scale(1.3, .1); opacity: 0; } }
-@keyframes gained { from { translate: 0 26px; opacity: 0; } }
+@keyframes surface { from { translate: 0 22px; opacity: 0; } }
 @keyframes gather { from { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(.7); } }
 
 .deep { background: var(--deep); }
@@ -137,65 +131,41 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 
 .gta { background: var(--deep); color: var(--ink); }
 .gta-top { padding-bottom: 8px; }
-/* Hard pixels on the pictures from the Xbox 360 years */
-.gta-top .bg img { image-rendering: pixelated; }
 .for { font-size: clamp(18px, 1.8vw, 23px); font-weight: 600; margin-bottom: 14px; }
 .gta h2 { font-size: clamp(58px, 12.4vw, 178px); line-height: .86; font-weight: 900; letter-spacing: -.055em; }
 .gta-say { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 5vw; margin-top: clamp(28px, 4vw, 52px); font-size: clamp(19px, 2vw, 26px); line-height: 1.38; font-weight: 600; }
 .gta blockquote { margin: 40px 0 0; font-size: clamp(24px, 3vw, 40px); line-height: 1.3; max-width: 28ch; }
-.drive { position: absolute; inset: 0; width: 100%; height: 100%; }
-.drive.hard { image-rendering: pixelated; filter: saturate(.82) contrast(1.08); }
-.daily > h3 { font-size: clamp(30px, 4vw, 52px); line-height: 1.07; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
-.daily > p { margin-top: 14px; font-size: clamp(17px, 1.5vw, 20px); max-width: 58ch; }
-.longday { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) 236px; height: clamp(600px, 100svh, 940px); width: min(100vw, 1800px); margin: 32px 0 0 calc(50% - min(50vw, 900px)); overflow: hidden; background: #0a1b20; }
-.scene { grid-area: 1 / 1; position: relative; overflow: hidden; background: #0a1b20; touch-action: pan-y; user-select: none; }
-.above { position: absolute; inset: 0; background-size: cover; background-position: 50% var(--north); transition: background-position .9s cubic-bezier(.5, 0, .2, 1); }
-.shot { position: absolute; inset: 0; background-size: cover; background-position: center; overflow: hidden; }
-.shot img { width: 100%; height: 100%; object-fit: cover; }
-.shot.old { image-rendering: pixelated; }
-.shot.out { opacity: 0; }
-.card { grid-area: 1 / 1; align-self: end; position: relative; z-index: 1; width: min(560px, 46vw); margin: 0 0 28px max(5vw, 16px); padding: clamp(18px, 2vw, 28px) clamp(20px, 2.2vw, 32px); background: rgb(6 16 19 / .9); }
-.told > p:first-child { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 16px; font-weight: 600; }
-.told time { font-weight: 800; }
-.told h3 { margin: 12px 0 10px; font-size: clamp(30px, 3.5vw, 54px); line-height: 1; font-weight: 900; letter-spacing: -.035em; text-wrap: balance; color: #ffd257; transform-origin: 50% 50%; }
-.told p:last-child { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; font-weight: 500; }
-.moves { display: flex; gap: 8px; margin-top: 18px; }
-.moves button { min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 4px; background: none; font-weight: 700; }
-.moves button:hover:not(:disabled) { background: var(--ink); color: #14252a; }
-.moves button:disabled { opacity: .35; cursor: default; }
-.purse { position: absolute; z-index: 1; top: 20px; right: max(5vw, 16px); padding: 10px 16px; background: rgb(6 16 19 / .8); text-align: right; font-weight: 700; }
-.purse b { display: block; font-size: clamp(44px, 5vw, 76px); line-height: 1; font-weight: 900; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
-.purse i { display: block; font-style: normal; font-size: 22px; font-weight: 800; color: #8ee08a; }
+.gta-top { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; }
+.life { margin-top: 26px; font-size: clamp(20px, 2.3vw, 32px); font-weight: 700; }
 
-/* The years as a skyline, from sunrise on the left to night on the right. Drag along it to move through them. */
-.skyline { position: relative; overflow: hidden; cursor: pointer; touch-action: pan-y; user-select: none; background: linear-gradient(transparent 40%, rgb(255 190 120 / .38) 78%), linear-gradient(90deg, #f0a35e, #f3cd8f 13%, #8fc3cf 32%, #6ba6bf 50%, #e08a5b 68%, #713f63 80%, #1c2347 92%, #0d1430); }
-.skyline:focus-visible { outline-offset: -4px; }
-.lot { position: absolute; inset: 0 max(6vw, 26px) 54px; }
-.stars { position: absolute; inset: 0 0 90px 78%; opacity: .8; background: radial-gradient(circle, #fff 1px, transparent 1.6px) 0 0 / 61px 47px, radial-gradient(circle, #fff .8px, transparent 1.4px) 23px 18px / 43px 71px; mask-image: linear-gradient(90deg, transparent, #000 70%); }
-.orb { position: absolute; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 26px 10px rgb(255 226 150 / .75); transition: left .9s cubic-bezier(.3, .8, .3, 1), top .9s cubic-bezier(.3, .8, .3, 1), box-shadow .9s; }
-/* The moon keeps clear of the tall towers. */
-.orb.moon { translate: -52px 0; background: #f4f1e6; box-shadow: 0 0 22px 5px rgb(220 228 255 / .4); }
-.far { position: absolute; inset: auto 0 54px; width: 100%; height: 88px; }
-.far path { fill: rgb(20 38 48 / .42); }
-.far path + path { fill: rgb(14 30 38 / .6); }
-.road { position: absolute; inset: auto 0 0; height: 54px; background: #071317; }
-.tower { position: absolute; bottom: 0; width: 42px; margin-left: -21px; transition: transform .4s cubic-bezier(.2, .8, .2, 1); transform-origin: bottom; }
-.tower svg { display: block; width: 100%; height: auto; overflow: visible; }
-.tower .wall { fill: #0c2027; transition: fill .3s; }
-.tower .lit { fill: #35505a; }
-.tower.past .lit { fill: #ffcf6b; }
-.tower.over { transform: scale(1.06); }
-.tower.here { z-index: 1; transform: scale(1.12); }
-.tower.here .wall { fill: #a8391b; }
-.tower.here .lit { fill: #fff0c2; }
-.axis span, .eras span { position: absolute; font-weight: 700; white-space: nowrap; font-size: 15px; line-height: 20px; }
-.axis span { top: calc(100% + 5px); translate: -50% 0; }
-.axis .now { color: #ffd257; display: inline; margin: 0; }
-.eras em { font-style: normal; white-space: pre; }
-.eras span { top: calc(100% + 28px); height: 20px; padding-left: 7px; font-size: 13px; font-weight: 600; border-left: 2px solid var(--coral); }
-.peek { position: absolute; z-index: 2; bottom: calc(100% - 118px); width: 150px; translate: -50% 0; padding: 4px; background: #071317; font-size: 13px; line-height: 1.3; font-weight: 700; text-align: center; pointer-events: none; }
-.peek img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 3px; }
-@media (hover: none) { .peek { display: none; } }
+/* The journey: one pinned picture at a time, with a strip of all of them below. */
+.memorial { background: var(--deep); }
+.vigil { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(20px, 3.4vh, 40px); padding: 0 max(5vw, 16px, calc((100vw - 1240px) / 2)) 22px; }
+.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1.3s ease; }
+.frame.on { opacity: 1; }
+.frame img { width: 100%; height: 100%; object-fit: cover; scale: 1.1; transition: scale 9s cubic-bezier(.15, .6, .3, 1); }
+.frame.on img { scale: 1; }
+.vigil::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(transparent 30%, rgb(6 16 19 / .5) 58%, rgb(6 16 19 / .93) 88%), radial-gradient(ellipse 72% 78% at 0 100%, rgb(6 16 19 / .72), transparent); }
+.told { position: relative; z-index: 2; align-self: end; max-width: 860px; }
+/* Shade that grows with the words, so long ones stay readable. */
+.told::before { content: ""; position: absolute; z-index: -1; inset: -90px -160px -160px -50vw; background: linear-gradient(transparent, rgb(6 16 19 / .66) 130px); mask-image: linear-gradient(90deg, #000 72%, transparent); }
+.when-was { font-size: clamp(19px, 2vw, 28px); line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.when-was span { margin-left: 16px; font-weight: 500; color: #d5dfdc; }
+.told h3 { margin-top: 10px; font-size: clamp(38px, 6vw, 92px); line-height: .96; font-weight: 900; letter-spacing: -.045em; text-wrap: balance; }
+.told .fact { margin-top: 18px; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.45; font-weight: 500; max-width: 46ch; text-wrap: pretty; }
+.told blockquote { margin: 18px 0 0; font-size: clamp(18px, 1.85vw, 27px); line-height: 1.42; font-weight: 500; max-width: 54ch; color: #ffe9cd; }
+.told blockquote::before { content: "\201C"; }
+.told blockquote::after { content: "\201D"; }
+.reel { position: relative; z-index: 2; display: flex; gap: 4px; }
+.reel li { flex: 1 1 0; transition: flex-grow .7s cubic-bezier(.3, .8, .3, 1); }
+.reel li.here { flex-grow: 2.6; }
+.reel button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.reel img { width: 100%; height: clamp(56px, 9vh, 84px); object-fit: cover; opacity: .45; transition: opacity .4s; }
+.reel .gone img { opacity: .8; }
+.reel button:hover img, .reel .here img { opacity: 1; }
+.reel .here img { box-shadow: 0 0 0 2px var(--ink); }
+.reel i { font-style: normal; }
+.reel span { display: block; height: 26px; padding-top: 6px; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; }
 .miles h3 { font-size: clamp(28px, 3.4vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; }
 .trip { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: center; margin-top: 20px; }
 .trip-say p { font-size: clamp(17px, 1.4vw, 20px); max-width: 44ch; }
@@ -329,7 +299,8 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 .best span { display: block; font-size: 15px; line-height: 1.35; color: #dde7e4; }
 .gta-top { --show: .9; }
 .gta-top { --scrim: linear-gradient(90deg, rgb(10 27 32 / .7), rgb(10 27 32 / .22) 70%, transparent); }
-.gta-end { --show: 1; --scrim: linear-gradient(transparent 38vh, rgb(10 27 32 / .74) 78vh); background: var(--deep); padding-top: 74vh; }
+.gta-end { --show: 1; --scrim: linear-gradient(transparent 30vh, rgb(10 27 32 / .8) 78vh); background: var(--deep); padding-top: 56vh; }
+.gta-end h3 { font-size: clamp(38px, 6vw, 92px); line-height: .98; font-weight: 900; letter-spacing: -.045em; text-wrap: balance; }
 .sand { --show: .24; }
 .hero { --show: .38; --scrim: linear-gradient(90deg, rgb(16 39 45 / .85), rgb(16 39 45 / .45) 60%, rgb(16 39 45 / .3)), linear-gradient(transparent 55%, rgb(16 39 45 / .75)); }
 #days { --show: .32; }
@@ -406,17 +377,11 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
   .dates span { padding-left: 4px; font-size: 13px; }
   .record { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gta-say { grid-template-columns: minmax(0, 1fr); }
-  .longday { height: auto; grid-template-rows: 62vw auto 190px; }
-  .card { grid-area: 2 / 1; width: auto; margin: 0; min-height: 296px; display: flex; flex-direction: column; justify-content: space-between; background: #071317; }
-  .skyline { grid-area: 3 / 1; }
-  .purse { top: 10px; padding: 6px 12px; }
-  .purse b { font-size: 36px; }
-  .orb { width: 26px; height: 26px; margin: -13px; }
-  .orb.moon { translate: -22px -26px; }
-  .eras em { display: none; }
-  .purse i { font-size: 18px; }
-  .tower { width: 17px; margin-left: -8.5px; }
-  .axis span { font-size: 13px; }
+  .reel { gap: 2px; }
+  .told::before { mask-image: none; }
+  .reel li.here { flex-grow: 3.4; }
+  .reel span { font-size: 12px; }
+  .reel i { display: none; }
   .hours li { grid-template-columns: minmax(0, 1fr) 76px; gap: 2px 12px; }
   .hours .bar { grid-row: 2; grid-column: 1 / -1; height: 16px; }
   .mark { max-height: 460px; }
@@ -460,17 +425,8 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
   .mark g { animation: gather 1.5s cubic-bezier(.16, .9, .25, 1) calc(var(--i) * 28ms) backwards; }
   .mark .edge { animation: glint 6s ease-in-out calc(2.4s + var(--i) * 90ms) infinite; }
   .hero:first-child .bg img { animation: drift 26s ease-in-out infinite alternate; }
-  /* The way the game switches character: out to the sky in jumps, across the map, and back down in jumps. */
-  .switch .shot.out { animation: zoom-out .5s cubic-bezier(.2, .8, .3, 1) both; }
-  .switch .shot.in { animation: zoom-in .55s cubic-bezier(.2, .8, .3, 1) .5s both; }
-  .switch .above { animation: sky-high 1.05s linear; }
-  .cut .shot.in { animation: appear .18s linear; }
-  .shot img { animation: linger 16s ease-in-out infinite alternate; }
-  .shot.out img { animation: none; }
-  .told h3 { animation: passed .5s cubic-bezier(.16, .9, .25, 1) backwards; }
-  .switch + .card .told h3 { animation-delay: .5s; }
-  .purse i { animation: gained .5s cubic-bezier(.16, .9, .25, 1) backwards; }
-  .switch .purse i { animation-delay: .8s; }
+  .told h3, .told .fact, .told blockquote { animation: surface .9s cubic-bezier(.16, .9, .25, 1) backwards; }
+  .told .fact, .told blockquote { animation-delay: .18s; }
   .tale h2 span { animation: land .6s cubic-bezier(.16, .9, .25, 1) calc(var(--i) * 60ms) backwards; }
   .did li { animation: land .5s cubic-bezier(.16, .9, .25, 1) .22s backwards; }
   .did li:nth-child(2) { animation-delay: .3s; }

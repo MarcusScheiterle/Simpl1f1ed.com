@@ -1,32 +1,26 @@
 import React from "react";
 import Bg from "./Bg";
-import LongDay from "./LongDay";
+import Memorial from "./Memorial";
 import Miles from "./Miles";
-import { num } from "./util";
+import { day, num } from "./util";
 
-const CONSOLES = [["Xbox 360", 0], ["Xbox One", 6], ["Xbox Series S", 11]];
-
-// The Grand Theft Auto V memorial: thirteen years told as one long day.
+// The Grand Theft Auto V memorial: the first day to the last, then what is left.
 export default function Gta({ data }) {
   return (
     <section id="gta" className="gta">
       <div className="band gta-top on-bg">
-        <Bg id="gta-top" />
+        <Bg id="gta-dusk" />
         <p className="for">For Los Santos</p>
         <h2>Grand Theft Auto V</h2>
-        <div className="gta-say">
-          <p><b>{num(data.online)}</b> hours in GTA Online, by Rockstar’s count, with a character made on the day it opened. Xbox counts {data.hours} hours on Xbox One, story included.</p>
-        </div>
-        {data.words && <blockquote>{data.words}</blockquote>}
+        <p className="life">{day(data.life[0])} to {day(data.life[1])}</p>
       </div>
-      <div className="band daily">
-        <h3>First day to last, as one day in Los Santos</h3>
-        <p>The sun rises on 21 September 2013. The city grows a lit window for every achievement since, and the pictures sharpen with each console.</p>
-        <LongDay stops={data.stops} consoles={CONSOLES} />
+      <Memorial journey={data.journey} />
+      <div className="band">
+        <Miles miles={data.miles} />
       </div>
       <div className="band gta-end on-bg">
         <Bg id="gta-end" />
-        <Miles miles={data.miles} />
+        <h3>{num(data.online)} hours. These numbers are all that is left.</h3>
         <dl className="record">
           {data.record.map(([value, what]) => <div key={what}><dt>{what}</dt><dd>{value}</dd></div>)}
         </dl>

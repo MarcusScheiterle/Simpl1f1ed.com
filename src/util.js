@@ -36,7 +36,7 @@ export function useProgress(from = 0, to = 0) {
 }
 
 // Counts from the last number shown to a new one.
-export function useCount(target) {
+export function useCount(target, ms = 700) {
   const [shown, setShown] = useState(target);
   const from = useRef(target);
   useEffect(() => {
@@ -45,7 +45,7 @@ export function useCount(target) {
     const first = from.current;
     let frame = 0;
     const tick = (now) => {
-      const t = Math.min(1, Math.max(0, (now - start) / 700));
+      const t = Math.min(1, Math.max(0, (now - start) / ms));
       from.current = Math.round(first + (target - first) * (1 - (1 - t) ** 3));
       setShown(from.current);
       if (t < 1) frame = requestAnimationFrame(tick);

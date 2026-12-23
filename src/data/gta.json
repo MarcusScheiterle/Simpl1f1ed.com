@@ -1,32 +1,31 @@
 {
   "online": 1049,
-  "hours": 955,
-  "words": "",
-  "stops": [
-    ["2013-09-21", "Welcome to Los Santos", "The first achievement, on Xbox 360, four days after release.", 1],
-    ["2013-09-28", "To Live or Die in Los Santos", "The Big One and the final mission, both on the same day. The story took one week.", 4],
-    ["2013-10-01", "Off the Plane", "GTA Online opens. The character is made that day, and the introduction is finished too.", 5],
-    ["2013-12-23", "Above the Law", "Rank 50 and Rank 100 in GTA Online, two days before Christmas.", 19],
-    ["2015-03-20", "Can’t Touch This", "The first heist set up, and a finale finished without taking any damage.", 23],
-    ["2015-03-27", "A Lot of Cheddar", "$200 million spent across Michael, Franklin and Trevor.", 26],
-    ["2016-06-04", "Welcome to Los Santos, again", "The first achievements on Xbox One. Nine of them in a day.", 35],
-    ["2016-09-20", "Dead Presidents", "The Fleeca Job and The Pacific Standard Job. The Humane Labs Raid follows a day later.", 40],
-    ["2017-12-20", "Above the Law, again", "The Rank 100 achievement again, this time on Xbox One, almost four years to the day after the first.", 48],
-    ["2017-12-23", "The Doomsday Scenario", "All three acts of The Doomsday Heist, done in four days.", 51],
-    ["2019-07-18", "Mastermind", "25 platinum medals across the heists. Fewer than 2% of players have it.", 52],
-    ["2022-09-30", "Rank 1,040", "The last rank up on Rockstar’s record, nine years after the character was made.", 53],
-    ["2026-12-22", "Still first on the list", "The most recently played game on the Xbox profile, thirteen years on.", 53]
-  ],
   "miles": 21014,
   "record": [
     ["Rank 1,040", "in GTA Online"],
     ["11 h 12 min", "longest single session"],
-    ["249 mph", "fastest in a car, in an Adder"],
-    ["5,364 ft", "longest wheelie"],
-    ["183", "races won"],
+    ["6,322", "deaths"],
     ["5,282", "times wanted by the police"],
-    ["315", "deaths by falling"],
-    ["Los Santos Rock Radio", "favourite station"]
+    ["183 of 505", "races won"],
+    ["249 mph", "fastest in a car, in an Adder"],
+    ["Los Santos Rock Radio", "favourite station"],
+    ["$396,776", "left in the bank and in cash"]
   ],
-  "footnote": "Rockstar’s record also says $93.4 billion earned. That is most likely left over from the first months of GTA Online, when cheaters handed huge sums to other players. Rockstar called it counterfeit GTA$ and began removing it in January 2014. Most of it was reset, and it never amounted to anything."
+  "footnote": "Rockstar’s record also says $93.4 billion earned. That is most likely left over from the first months of GTA Online, when cheaters handed huge sums to other players. Rockstar called it counterfeit GTA$ and began removing it in January 2014. Most of it was reset, and it never amounted to anything.",
+  "life": ["2013-09-21", "2022-09-30"],
+  "journey": [
+    {"date": "2013-09-21", "title": "Welcome to Los Santos", "text": "The first achievement, four days after the game came out.", "picture": "sunrise"},
+    {"date": "2013-09-28", "title": "The story ends", "text": "The Big One, then the final mission 28 minutes later. The whole story took one week.", "picture": "field"},
+    {"date": "2013-10-01", "title": "Off the Plane", "text": "GTA Online opens, and a character is made the same day. Rockstar’s record follows that one character for the next nine years.", "picture": "arrival", "focus": "80%"},
+    {"date": "2013-12-23", "title": "Above the Law", "text": "Rank 100, two days before Christmas. It had been twelve weeks.", "picture": "boulevard", "focus": "30%"},
+    {"date": "2015-03-20", "title": "The first heist", "text": "Set up on a Friday afternoon. By that evening a finale was finished without taking any damage.", "picture": "chase"},
+    {"date": "2015-03-22", "title": "The Prison Break", "words": "I remember spending late nights with friends trying to beat the Prison Break heist, swapping roles maybe 50 times before finally getting to the end of the heist, just for the plane propeller to kill a teammate, and we had to start over again. We got it after a few more tries, but the rage the whole team felt is humorous now, years later.", "picture": "propellers", "focus": "60%"},
+    {"date": "2016-06-04", "title": "Welcome to Los Santos, again", "text": "The same first mission, played a second time. Nine achievements in one day.", "picture": "again", "focus": "55%"},
+    {"date": "2016-09-20", "title": "Dead Presidents", "text": "The Fleeca Job and The Pacific Standard Job. The Humane Labs Raid followed a day later, and The Prison Break again two days before Christmas.", "picture": "night", "focus": "30%"},
+    {"date": "2017-12-23", "title": "The Doomsday Scenario", "text": "Rank 100 for the second time, then the last act of The Doomsday Heist. All of it inside four days.", "picture": "table", "focus": "40%"},
+    {"title": "Racing and teaching", "words": "I also very fondly think back to the lives lived racing cars through the streets and teaching others how to do heists and spec out their cars and the best things to buy when I already had everything.", "picture": "street", "focus": "35%"},
+    {"date": "2019-07-18", "title": "Mastermind", "text": "25 platinum medals across the heists. The last achievement came four weeks later, for killing a mugger.", "picture": "call", "focus": "45%"},
+    {"date": "2022-09-30", "title": "Rank 1,040", "text": "The last time the rank went up. Nothing in the three years before it has a date.", "picture": "road", "focus": "35%"},
+    {"date": "2026-11-26", "title": "Grand Theft Auto VI", "text": "The next one, bought a week after it came out. The character in Los Santos had not ranked up in four years.", "picture": "leaving", "focus": "60%"}
+  ]
 }
