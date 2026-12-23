@@ -336,9 +336,8 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 .titles button:hover, .titles button[aria-pressed=true] { color: var(--coral); }
 .titles .off { opacity: .16; }
 
-.end { padding-block: clamp(80px, 12vw, 170px) 40px; }
-.end h2 { font-size: clamp(60px, 13vw, 190px); font-weight: 900; letter-spacing: -.055em; line-height: .9; }
-.end p { margin-top: 48px; font-size: 15px; max-width: 70ch; }
+.end { padding-block: clamp(56px, 7vw, 96px) 40px; }
+.end p { font-size: 15px; max-width: 70ch; }
 .end p + p { margin-top: 16px; }
 .end .credits { margin-top: 32px; columns: 2 34ch; column-gap: 40px; }
 .end .credits p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; break-inside: avoid; }
@@ -452,7 +451,6 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
     .climb .line { stroke-dasharray: 1; animation: trace linear both; animation-timeline: --climb; animation-range: entry 20% cover 52%; }
     .on-bg:not(.hero) > .bg { view-timeline: --bg; }
     .on-bg:not(.hero) > .bg > img { animation: settle linear both; animation-timeline: --bg; }
-    .end h2 { animation: counted linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
   }
 }
 @keyframes bob { from { translate: 0 -4px; } to { translate: 0 5px; } }
@@ -467,5 +465,4 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 @keyframes climb-up { from { scale: 1 .05; } }
 @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes settle { from { scale: 1.18; } }
-@keyframes counted { from { scale: .55; opacity: .15; transform-origin: left bottom; } to { transform-origin: left bottom; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before { transition: none !important; } }
