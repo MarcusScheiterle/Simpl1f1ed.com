@@ -2,7 +2,7 @@ import React from "react";
 import Bg from "./Bg";
 import LongDay from "./LongDay";
 import Miles from "./Miles";
-import { num, useProgress } from "./util";
+import { num } from "./util";
 
 const CONSOLES = [["Xbox 360", 0], ["Xbox One", 6], ["Xbox Series S", 11]];
 
@@ -21,7 +21,7 @@ export default function Gta({ data }) {
       </div>
       <div className="band daily">
         <h3>First day to last, as one day in Los Santos</h3>
-        <p>The sun rises on 21 September 2013 and the pictures start out like the Xbox 360. They sharpen with every console after it.</p>
+        <p>The sun rises on 21 September 2013. The city grows a lit window for every achievement since, and the pictures sharpen with each console.</p>
         <LongDay stops={data.stops} consoles={CONSOLES} />
       </div>
       <div className="band gta-end on-bg">
