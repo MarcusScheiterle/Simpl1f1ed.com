@@ -22,7 +22,7 @@ export default function Hours({ games }) {
     </li>
   );
   return (
-    <section id="hours" className="band sand on-bg">
+    <section id="hours" className="band sand on-bg opens">
       <Bg id="hours-forza" />
       <h2>Where the time went</h2>
       <p>The ten most played games of each moment, from 2014 to now.</p>
