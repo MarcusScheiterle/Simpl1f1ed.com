@@ -90,6 +90,7 @@ export default function App() {
           <p>Halo, State of Decay, Forza Horizon and other Xbox Game Studios titles © Microsoft Corporation. Simpl1f1ed.com was created under Microsoft’s “<a href="https://www.xbox.com/en-US/developers/rules">Game Content Usage Rules</a>” using assets from those games, and it is not endorsed by or affiliated with Microsoft.</p>
           <p>Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p>
           <p>This website is not endorsed by or affiliated with EA or its licensors.</p>
+          <p>Star Wars and Star Wars: Battlefront II © Lucasfilm Ltd. This site is not endorsed by or affiliated with Lucasfilm or Disney.</p>
           <p>Rainbow Six Siege, The Division, For Honor, The Crew, Assassin’s Creed and Brawlhalla © Ubisoft Entertainment. Roblox © Roblox Corporation. Minecraft © Mojang. Grand Theft Auto and Red Dead Redemption © Rockstar Games and Take-Two Interactive. Overwatch © Blizzard Entertainment. Warframe © Digital Extremes. Phasmophobia © Kinetic Games. Rust and Garry’s Mod © Facepunch Studios. Dead by Daylight © Behaviour Interactive. All other games, names and icons © their owners.</p>
         </div>
       </footer>

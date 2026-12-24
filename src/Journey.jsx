@@ -29,6 +29,9 @@ function Strip({ story, at }) {
   );
 }
 
+// The first stop stands for all the years before anything was recorded, so it has no score.
+const name = (s) => (s.before ? `Before ${s.year}` : String(s.year));
+
 // Every year on one pinned stage. Scrolling, dragging or playing breaks one year into the next.
 export default function Journey({ story, milestones }) {
   const [ref, p] = useProgress(0, 1);
@@ -62,15 +65,16 @@ export default function Journey({ story, milestones }) {
     };
   }, [playing]);
 
-  const score = useCount(now.score);
+  const score = useCount(now.score ?? 0);
   return (
     <section id="years" aria-label="Year by year">
       <div ref={ref} className="journey" style={{ height: `${story.length * 55 + 45}vh` }}>
         <div className="stage">
-          <Shards years={story.map((s) => s.behind ?? s.year)} at={calm() ? at : p * last} />
+          <Shards years={story.map((s) => s.behind ?? s.year)} focus={story.map((s) => s.focus ?? 0.5)} at={calm() ? at : p * last} />
           <div className="tale" key={now.year}>
-            <h2 aria-label={String(now.year)}>{[...String(now.year)].map((d, i) => <span key={i} style={{ "--i": i }}>{d}</span>)}</h2>
-            <p className="score"><b>{num(score)}</b> gamerscore{at < last ? " reached" : " today"}</p>
+            {now.before && <p className="before" aria-hidden="true">Before</p>}
+            <h2 aria-label={name(now)}>{[...String(now.year)].map((d, i) => <span key={i} style={{ "--i": i }}>{d}</span>)}</h2>
+            {!now.before && <p className="score"><b>{num(score)}</b> gamerscore{at < last ? " reached" : " today"}</p>}
             <h3>{now.head}</h3>
             <p className="line">{now.text}</p>
             <ul className="did">
@@ -81,12 +85,12 @@ export default function Journey({ story, milestones }) {
             <button onClick={() => { if (!playing && at >= last) go(0); setPlaying(!playing); }}>{playing ? "Pause" : "Play the years"}</button>
             <div className="strip">
               <input
-                type="range" min="0" max={last} step="1" value={at} aria-label="Year" aria-valuetext={String(now.year)}
+                type="range" min="0" max={last} step="1" value={at} aria-label="Year" aria-valuetext={name(now)}
                 onChange={(e) => { setPlaying(false); go(Number(e.target.value), true); }}
               />
               <Strip story={story} at={at} />
             </div>
-            <span>{story[0].year}</span><span>{story[last].year}</span>
+            <span>{name(story[0])}</span><span>{story[last].year}</span>
           </div>
         </div>
       </div>

@@ -2,6 +2,8 @@ import React from "react";
 
 // Simple outlines on a 48 by 32 grid.
 const DEVICES = [
+  { name: "Game Boy", shape: <><path d="M14 2h20v24q0 4-4 4H14z" /><path d="M18 6h12v9H18zM18 21h6M21 18v6" /><circle cx="30" cy="19.5" r="1.3" /><circle cx="27.5" cy="23" r="1.3" /></> },
+  { name: "Nintendo DS", shape: <><rect x="10" y="2" width="28" height="13" rx="2" /><rect x="10" y="17" width="28" height="13" rx="2" /><path d="M18 5h12v7H18zM18 20h12v7H18zM14 15v2M34 15v2M12.5 23h3M14 21.5v3" /><circle cx="34" cy="23" r="1.3" /></> },
   { name: "PlayStation 2", shape: <><path d="M18 3h12v26H18zM22 3v26" /><path d="M25 8h2M25 12h2" /></> },
   { name: "Xbox", shape: <><rect x="5" y="9" width="38" height="16" rx="2" /><path d="M5 14h11l5 5h6l5-5h11M9 25v3M39 25v3" /></> },
   { name: "Xbox 360", shape: <><path d="M17 3q3 13 0 26h14q-3-13 0-26z" /><path d="M22.5 8v11" /><circle cx="26" cy="24" r="1.5" /></> },
