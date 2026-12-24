@@ -22,7 +22,7 @@ const place = (point) => {
 };
 
 const PLACES = [
-  ["Los Santos", [150, -900]],
+  ["Los Santos", [2450, -900]],
   ["Mount Chiliad", [500, 5050]],
   ["Paleto Bay", [-900, 6500]],
   ["Sandy Shores", [2000, 3500]],
@@ -158,8 +158,8 @@ function drawCars(ctx, scale, paths, now) {
   }
 }
 
-// Los Santos and Blaine County. It shows one line from tip to tip for every crossing, or a pin on every place owned.
-export default function Santos({ trips = 0, onCount, pins, kind, lit, sea = [] }) {
+// Los Santos and Blaine County, with one line from tip to tip for every crossing and a pin on every property owned.
+export default function Santos({ trips, onCount, owned, lit }) {
   const box = useRef(null);
   const tell = useRef(onCount);
   tell.current = onCount;
@@ -185,7 +185,7 @@ export default function Santos({ trips = 0, onCount, pins, kind, lit, sea = [] }
       woven.globalCompositeOperation = "lighter";
       for (; done < goal; done += 1) drawRoute(woven, scale, paths[done], done);
       tell.current?.(goal);
-      if (!still && trips) drawCars(cars, scale, paths, clock);
+      if (!still) drawCars(cars, scale, paths, clock);
     };
     const tick = (now) => {
       clock += Math.min(50, now - (last || now));
@@ -210,30 +210,33 @@ export default function Santos({ trips = 0, onCount, pins, kind, lit, sea = [] }
     const eyes = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(frame);
       last = 0;
+      if (e.isIntersecting) box.current.classList.add("seen"); // the pins come up with the land
       if (e.isIntersecting && !still) frame = requestAnimationFrame(tick);
     }, { threshold: 0.25 });
     eyes.observe(box.current);
     return () => { cancelAnimationFrame(frame); size.disconnect(); eyes.disconnect(); };
   }, [trips]);
 
-  const label = pins
-    ? `Map of Los Santos and Blaine County with a light on every property owned, a yacht off the airport and a submarine by Del Perro Pier`
-    : `Map of Los Santos and Blaine County, crossed by ${trips.toLocaleString("en-US")} lines from the airport in the south to the cape north of Paleto Bay`;
+  const homes = owned.filter(({ ship }) => !ship);
+  const ships = owned.filter(({ ship }) => ship);
+  // Homes in the same building share a pin. The pins come up from the south to the north.
+  const pins = homes.flatMap(({ kind, color, at: spots }) => [...new Map(spots.map((spot) => [String(spot), spot])).values()]
+    .map((spot) => ({ kind, color, spot }))).sort((a, b) => a.spot[1] - b.spot[1]);
+  const alone = lit && !lit.ship && lit.at.length === 1;
+  const state = (kind) => (lit ? (lit.kind === kind ? "lit" : "off") : "");
+  const label = `Map of Los Santos and Blaine County, crossed by ${trips.toLocaleString("en-US")} lines from the airport in the south to the cape north of Paleto Bay, with a light on every property owned, a yacht off the airport and a submarine by Del Perro Pier`;
   return (
-    <div className={`santos${pins ? " owned" : ""}`} ref={box} role="img" aria-label={label} style={{ aspectRatio: `${WIDE} / ${TALL}` }}>
+    <div className="santos" ref={box} role="img" aria-label={label} style={{ aspectRatio: `${WIDE} / ${TALL}` }}>
       <canvas /><canvas /><canvas />
-      {!pins && PLACES.map(([name, point]) => <span key={name} style={place(point)}>{name}</span>)}
-      {!pins && map.tips.map((tip) => <i key={tip} style={place(tip)} />)}
-      {pins && pins.map((pin, i) => {
-        const state = lit && pin.kind === kind && pin.spot === String(lit.at) ? "lit" : kind && pin.kind !== kind ? "off" : undefined;
-        return <u key={pin.key} className={state} style={{ ...place(pin.at), "--pin": pin.color, "--i": i }} />;
-      })}
-      {sea.map(({ label: name, ship, at: spot }) => (
-        <span className="ship" key={name} style={place(spot)}>
-          <svg viewBox="0 0 64 28" aria-hidden="true"><path d={SHIPS[ship]} /></svg>{name}
+      {PLACES.map(([name, point]) => <span key={name} style={place(point)}>{name}</span>)}
+      {map.tips.map((tip) => <i key={tip} style={place(tip)} />)}
+      {pins.map(({ kind, color, spot }, i) => <u key={`${kind} ${spot}`} className={state(kind)} style={{ ...place(spot), "--pin": color, "--i": i }} />)}
+      {ships.map(({ kind, ship, at: [spot] }) => (
+        <span className={`ship ${state(kind)}`} key={kind} style={place(spot)}>
+          <svg viewBox="0 0 64 28" aria-hidden="true"><path d={SHIPS[ship]} /></svg>{kind.split(" ")[0]}
         </span>
       ))}
-      {lit && <span className="name" style={{ ...place(lit.at), "--slide": `${-100 * Math.min(1, Math.max(0, at(lit.at)[0] / WIDE))}%` }}>{lit.name}</span>}
+      {alone && <span className="name" style={{ ...place(lit.at[0]), "--slide": `${-100 * Math.min(1, Math.max(0, at(lit.at[0])[0] / WIDE))}%` }}>{lit.kind}</span>}
     </div>
   );
 }
