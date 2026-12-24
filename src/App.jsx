@@ -1,5 +1,6 @@
 import React from "react";
 import Bg from "./Bg";
+import Chapters from "./Chapters";
 import Mark from "./Mark";
 import Days from "./Days";
 import Devices from "./Devices";
@@ -9,6 +10,7 @@ import Climb from "./Climb";
 import Ranks from "./Ranks";
 import Gta from "./Gta";
 import Hours from "./Hours";
+import Last from "./Last";
 import Cost from "./Cost";
 import Worlds from "./Worlds";
 import cost from "./data/cost.json";
@@ -32,30 +34,23 @@ const spent = (h) => (h >= 2 ? `${num(Math.round(h))} hours` : `${Math.round(h *
 export default function App() {
   return (
     <>
+      <Chapters />
       <header className="hero band on-bg">
         <Bg id="hero" />
-        <nav className="top" aria-label="Sections">
-          <a href="#days">Days</a>
-          <a href="#years">Years</a>
-          <a href="#gta">GTA V</a>
-          <a href="#cost">Cost</a>
-          <a href="#ranks">Ranks</a>
-          <a href="#worlds">Worlds</a>
-        </nav>
-        <div className="split">
-          <div>
-            <h1>Simpl1f1ed</h1>
-            <p className="lead">In honor of {years} years of gaming.</p>
-            <p className="tally">{num(profile.achievements)} achievements. {num(profile.gamerscore)} gamerscore. {days} days of play.</p>
-          </div>
-          <Mark games={played} />
+        <h1>Simpl1f1ed</h1>
+        <div className="opening">
+          <p className="lead">In honor of {years} years of gaming.</p>
+          <p className="tally">
+            <span>{num(profile.achievements)} achievements.</span> <span>{num(profile.gamerscore)} gamerscore.</span> <span>{days} days of play.</span>
+          </p>
         </div>
+        <Mark games={played} />
       </header>
 
       <main>
         <Days total={days} hours={hours.totals} games={hours.games} />
         <Journey story={story} milestones={milestones} />
-        <section id="climb" className="band on-bg">
+        <section id="climb" className="band on-bg opens">
           <Bg id="climb" />
           <h2>40,000 gamerscore in under two years</h2>
           <p>It took almost ten years to reach 50,000, in June 2020. By May 2022 it was 90,000.</p>
@@ -65,7 +60,7 @@ export default function App() {
         <Hours games={hours.games} />
         <Cost data={cost} hours={total} />
         <Ranks {...ranks} />
-        <section id="finished" className="band on-bg">
+        <section id="finished" className="band on-bg opens">
           <Bg id="ark" />
           <h2>{profile.finished} games finished to the last achievement</h2>
           <p>Nothing left to unlock in any of them. Each has its time played and the dates from first achievement to last. The percentage is how few TrueAchievements players of that game have done the same.</p>
@@ -83,15 +78,10 @@ export default function App() {
         <Devices />
         <Worlds games={hours.games} />
         <Everything />
+        <Last days={days} />
       </main>
 
-      <footer className="hero band end on-bg">
-        <Bg id="end" />
-        <div className="last">
-          <h2>It did not matter.</h2>
-          <p>This was my life, {days} days of it. I loved the time, and the memories will always be fond. But it gave me very little, and as an adult I am not happy with it.</p>
-          <p>These numbers are all that is left, and they mean nothing. Spend less time on games than I did.</p>
-        </div>
+      <footer className="band end">
         <p>Xbox history from <a href={profile.source}>TrueAchievements</a>, the Xbox profile, Steam and stat trackers, read on {day(profile.readOn)}.</p>
         <p>This is a personal, non-commercial fan site. It is not official, and none of the companies named here endorse, sponsor or are affiliated with it. Pictures and rank icons come from the games, not from this account, and belong to the games’ makers.</p>
         <div className="credits">

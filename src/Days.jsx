@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Bg from "./Bg";
+import Tally from "./Tally";
 import wall from "./data/wall.json";
-import { calm, num } from "./util";
+import { calm, num, useProgress } from "./util";
 
 const inDays = (h) => Math.round(h / 24);
 const rough = (h) => (h >= 100 ? Math.round(h / 10) * 10 : Math.max(5, Math.round(h / 5) * 5));
@@ -99,6 +100,7 @@ function Block({ dated, games, hours, width, pick, setPick, lit, label }) {
 
 export default function Days({ total, hours, games }) {
   const ref = useRef(null);
+  const [marks, made] = useProgress(0.95, -0.5);
   const [width, setWidth] = useState(0);
   const [pick, setPick] = useState(null);
   const [seen, setSeen] = useState(calm() ? wall.periods.length + 1 : 0);
@@ -133,12 +135,13 @@ export default function Days({ total, hours, games }) {
   const sum = g && Math.round(g.xbox + g.pc);
 
   return (
-    <section id="days" className="band deep on-bg">
+    <section id="days" className="band deep on-bg opens">
       <Bg id="days" />
       <div className="weigh">
         <h2><b>{total}</b> days</h2>
         <p>Whole days, 24 hours each: {num(hours.xbox)} hours on Xbox, {num(hours.pc)} on Steam and {num(hours.valorant)} in Valorant. This is where they went. The more time a game took, the more of the wall it fills.</p>
       </div>
+      <div ref={marks}><Tally days={total} lit={calm() ? total : made * total} /></div>
       <div className="wall" ref={ref}>
         <div className="count" aria-live="polite">
           {pick ? (

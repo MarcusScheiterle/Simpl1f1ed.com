@@ -8,7 +8,7 @@ export default function Ranks({ ranked, top, levels, peaks }) {
   const [game, setGame] = useState(0);
   return (
     <section id="ranks" className="deep brick">
-      <div className="band on-bg">
+      <div className="band on-bg opens">
         <Bg id="apex" />
         <h2>Ranks</h2>
         <ul className="ranked">
@@ -22,7 +22,7 @@ export default function Ranks({ ranked, top, levels, peaks }) {
           ))}
         </ul>
       </div>
-      <div className="band on-bg">
+      <div className="band on-bg opens">
         <Bg id="splitgate" />
         <h3>Top percentages</h3>
         <ul className="best">
@@ -39,7 +39,7 @@ export default function Ranks({ ranked, top, levels, peaks }) {
           ))}
         </ul>
       </div>
-      <div className="band on-bg">
+      <div className="band on-bg opens">
         <Bg key={`bg${game}`} id={BEHIND[peaks[game].game]} />
         <h3>Season by season</h3>
         <div className="chips" role="group" aria-label="Ranked game">
@@ -47,7 +47,7 @@ export default function Ranks({ ranked, top, levels, peaks }) {
         </div>
         <Seasons key={game} data={peaks[game]} />
       </div>
-      <div className="band on-bg">
+      <div className="band on-bg opens">
         <Bg id="bf4" />
         <h3>Levels and prestiges</h3>
         <ul className="levels">
