@@ -338,13 +338,14 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 .done .share { grid-column: 3; }
 
 #devices { padding-block: clamp(28px, 3vw, 44px); background: var(--deep); }
-#devices h2 { font-size: clamp(20px, 1.8vw, 24px); }
-#devices ul { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 18px 12px; margin-top: 20px; }
+#devices h2, #everything h2 { font-size: clamp(20px, 1.8vw, 24px); }
+#devices ul { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 18px 12px; margin-top: 20px; }
 #devices li { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 14px; line-height: 1.25; font-weight: 600; text-align: center; }
 #devices svg { width: 54px; fill: none; stroke: var(--sand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Every game, small and quiet. When less motion is asked for, the rows stand still and scroll sideways. */
-#everything { padding-block: 20px 56px; background: var(--deep); color: #8fabab; font-size: 14px; line-height: 30px; user-select: none; }
+#everything { padding-block: 20px 56px; background: var(--deep); color: #c3d6d4; font-size: 17px; font-weight: 500; line-height: 36px; user-select: none; }
+#everything h2 { position: relative; z-index: 1; margin-bottom: 14px; padding-inline: max(5vw, 16px, calc((100vw - 1240px) / 2)); color: var(--ink); }
 .drift { display: flex; overflow-x: auto; scrollbar-width: none; }
 .drift ul { display: flex; flex: none; white-space: nowrap; }
 .drift li { padding-right: 28px; }
@@ -360,6 +361,7 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 
 @media (max-width: 760px) {
   #devices ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #devices li:last-child { grid-column: 2; }
   .trip { grid-template-columns: minmax(0, 1fr); }
   /* The number goes above the map, which stays in sight while you tap through the list. */
   .trip { grid-template-rows: none; }

@@ -9,7 +9,8 @@ const rows = Array.from({ length: ROWS }, (_, i) => games.slice(i * size, (i + 1
 // Each row is there twice, so that it can loop without a gap.
 export default function Everything() {
   return (
-    <section id="everything" aria-label="Every game played">
+    <section id="everything">
+      <h2>Every game played</h2>
       {rows.map((row) => (
         <div className="drift" key={row[0]}>
           {[false, true].map((copy) => (
