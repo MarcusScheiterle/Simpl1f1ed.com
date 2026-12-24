@@ -107,11 +107,16 @@ button.tile:hover img { transform: scale(1.05); }
 .stage > :not(.shards) { z-index: 2; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 4vw; padding: 5vh var(--side) 24px; }
 .tale { position: relative; align-self: center; grid-area: 1 / 1 / 2 / 3; }
+.before { font-size: clamp(26px, 3.2vw, 46px); line-height: 1; font-weight: 800; letter-spacing: -.03em; color: var(--sand); margin-bottom: 10px; }
 .tale h2 span { display: inline-block; }
 .tale h2 { font-size: clamp(84px, 15.5vw, 224px); line-height: .84; font-weight: 900; letter-spacing: -.065em; margin-left: -.04em; color: var(--sand); }
 .score { margin-top: 16px; font-size: var(--body); }
 .tale h3 { margin-top: 18px; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.06; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; max-width: 18ch; }
 .did { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; max-width: 900px; margin-top: 24px; font-size: var(--body); line-height: 1.4; }
+.early-games { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; max-width: min(860px, 100vh); margin-top: 20px; }
+/* The covers need more room than three lines of text, so the year gives some up. */
+@media (min-height: 761px) { .tale:has(.early-games) h2 { font-size: min(clamp(84px, 15.5vw, 224px), 19vh); } }
+.early-games img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 .did li { padding-top: 10px; border-top: 2px solid var(--coral); }
 .did b { display: block; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
 .score b { font-size: clamp(26px, 3vw, 40px); font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -122,7 +127,7 @@ button.tile:hover img { transform: scale(1.05); }
 .rail span:last-child { order: 2; }
 .strip svg { display: block; width: 100%; overflow: visible; }
 /* The slider lies over the triangles, with its ends on the middle of the first and last. */
-.strip input { position: absolute; z-index: 1; inset: -6px calc(5.6% - 15px); width: auto; height: calc(100% + 12px); margin: 0; opacity: 0; cursor: pointer; }
+.strip input { position: absolute; z-index: 1; inset: -6px calc(5.3% - 15px); width: auto; height: calc(100% + 12px); margin: 0; opacity: 0; cursor: pointer; }
 .strip input::-webkit-slider-thumb { width: 30px; }
 .strip input::-moz-range-thumb { width: 30px; }
 .strip input:focus-visible + svg { outline: 3px solid var(--coral); outline-offset: 5px; }
@@ -350,8 +355,9 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 
 #devices { padding-block: clamp(28px, 3vw, 44px); background: var(--deep); }
 #devices h2, #everything h2 { font-size: clamp(20px, 1.8vw, 24px); }
-#devices ul { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 18px 12px; margin-top: 20px; }
+#devices ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px 12px; margin-top: 20px; }
 #devices li { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 14px; line-height: 1.25; font-weight: 600; text-align: center; }
+@media (min-width: 1100px) { #devices ul { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
 #devices svg { width: 54px; fill: none; stroke: var(--sand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Every game, small and quiet. When less motion is asked for, the rows stand still and scroll sideways. */
@@ -379,7 +385,6 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 
 @media (max-width: 760px) {
   #devices ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #devices li:last-child { grid-column: 2; }
   .trip { grid-template-columns: minmax(0, 1fr); }
   /* The number goes above the map, which stays in sight while you tap through the list. */
   .trip { grid-template-rows: none; }
@@ -440,6 +445,7 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
   .tale { align-self: end; }
   .tale { grid-area: 1 / 1; }
   .did { grid-template-columns: minmax(0, 1fr); gap: 7px; margin-top: 12px; font-size: 14px; line-height: 1.3; }
+  .early-games { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: min(100%, 50vh); margin-top: 12px; }
   .did li { padding: 0 0 0 10px; border: 0; border-left: 2px solid var(--coral); }
   .did b { display: inline; font-size: 15px; }
   .tale h3 { margin-top: 10px; }

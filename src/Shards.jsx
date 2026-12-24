@@ -23,17 +23,18 @@ function mesh(w, h) {
   return list;
 }
 
-function cover(ctx, img, w, h, zoom) {
+// `focus` is the part of the width to keep in view when the sides are cut off, from 0 to 1.
+function cover(ctx, img, w, h, zoom, focus) {
   const k = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
   const iw = img.naturalWidth * k;
   const ih = img.naturalHeight * k;
   ctx.imageSmoothingEnabled = img.naturalWidth > 600; // the Xbox 360 picture keeps its hard pixels
-  ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+  ctx.drawImage(img, (w - iw) * focus, (h - ih) / 2, iw, ih);
 }
 
 // The picture of the current year, breaking triangle by triangle into the next one.
 // `at` is a position along the years: 3.5 is halfway from the fourth to the fifth.
-export default function Shards({ years, at }) {
+export default function Shards({ years, focus, at }) {
   const canvas = useRef(null);
   const pictures = useRef({});
   const grid = useRef(null);
@@ -66,13 +67,13 @@ export default function Shards({ years, at }) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const here = get(from);
-    if (here) cover(ctx, here, w, h, 1.03 + t * 0.09);
+    if (here) cover(ctx, here, w, h, 1.03 + t * 0.09, focus[from]);
     const next = get(from + 1);
     get(from + 2);
     get(from - 1);
     const go = clamp((t - 0.18) / 0.64) * (1 + SPREAD);
     if (!next || go <= 0) return;
-    if (go >= 1 + SPREAD) { cover(ctx, next, w, h, 1.12 - t * 0.09); return; }
+    if (go >= 1 + SPREAD) { cover(ctx, next, w, h, 1.12 - t * 0.09, focus[from + 1]); return; }
 
     const moving = [];
     const path = new Path2D();
@@ -88,7 +89,7 @@ export default function Shards({ years, at }) {
     });
     ctx.save();
     ctx.clip(path);
-    cover(ctx, next, w, h, 1.12 - t * 0.09);
+    cover(ctx, next, w, h, 1.12 - t * 0.09, focus[from + 1]);
     ctx.restore();
     ctx.strokeStyle = "#efc59a";
     ctx.lineWidth = 2;
