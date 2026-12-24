@@ -1,0 +1,326 @@
+{
+ "asOf": "2022-09-30",
+ "groups": [
+  {
+   "name": "Homes",
+   "color": "#ffe0a8",
+   "kinds": [
+    {
+     "name": "Apartments and houses",
+     "places": [
+      ["Eclipse Towers, Apt 31", [-773, 311, 85]],
+      ["Eclipse Towers, Apt 9", [-773, 311, 85]],
+      ["Eclipse Towers, Apt 40", [-773, 311, 85]],
+      ["Eclipse Towers, Apt 5", [-773, 311, 85]],
+      ["3 Alta St, Apt 10", [-253, -950, 30]],
+      ["3 Alta St, Apt 57", [-253, -950, 30]],
+      ["Del Perro Heights, Apt 20", [-1443, -545, 34]],
+      ["1162 Power St, Apt 3", [285, -160, 64]],
+      ["0605 Spanish Ave, Apt 1", [3, 36, 71]],
+      ["0604 Las Lagunas Blvd, Apt 4", [10, 85, 77]],
+      ["0184 Milton Rd, Apt 13", [-512, 111, 62]],
+      ["The Royale, Apt 19", [-197, 88, 69]],
+      ["0504 S Mo Milton Dr", [-628, 166, 60]],
+      ["0115 Bay City Ave, Apt 45", [-973, -1429, 7]],
+      ["0325 South Rockford Dr", [-829, -855, 19]],
+      ["Dream Tower, Apt 15", [-758, -756, 26]],
+      ["2143 Las Lagunas Blvd, Apt 9", [-45, -57, 62]],
+      ["1561 San Vitas St, Apt 2", [-207, 184, 79]],
+      ["0112 S Rockford Dr, Apt 13", [-812, -984, 13]],
+      ["2057 Vespucci Blvd, Apt 1", [-664, -854, 23]],
+      ["0069 Cougar Ave, Apt 19", [-1534, -325, 47]],
+      ["1237 Prosperity St, Apt 21", [-1561, -412, 41]],
+      ["1115 Blvd Del Perro, Apt 18", [-1609, -429, 39]],
+      ["Del Perro Heights, Apt 7", [-1443, -545, 34]],
+      ["Weazel Plaza, Apt 101", [-914, -455, 39]],
+      ["Weazel Plaza, Apt 70", [-914, -455, 39]],
+      ["Weazel Plaza, Apt 26", [-914, -455, 39]],
+      ["4 Integrity Way, Apt 30", [-47, -586, 37]],
+      ["4 Integrity Way, Apt 35", [-47, -586, 37]],
+      ["Richards Majestic, Apt 4", [-933, -384, 38]],
+      ["Richards Majestic, Apt 51", [-933, -384, 38]],
+      ["Tinsel Towers, Apt 45", [-619, 38, 43]],
+      ["Tinsel Towers, Apt 29", [-619, 38, 43]],
+      ["Eclipse Towers, Apt 3", [-773, 311, 85]],
+      ["Del Perro Heights, Apt 4", [-1443, -545, 34]],
+      ["Richards Majestic, Apt 2", [-933, -384, 38]],
+      ["Tinsel Towers, Apt 42", [-619, 38, 43]],
+      ["4 Integrity Way, Apt 28", [-47, -586, 37]],
+      ["4 Hangman Ave", [-1405, 527, 123]],
+      ["12 Sustancia Rd", [1342, -1578, 53]],
+      ["4584 Procopio Dr", [-106, 6529, 29]],
+      ["4401 Procopio Dr", [-302, 6327, 32]],
+      ["0232 Paleto Blvd", [-15, 6557, 32]],
+      ["140 Zancudo Ave", [1900, 3773, 32]],
+      ["1893 Grapeseed Ave", [1662, 4776, 41]],
+      ["3655 Wild Oats Drive", [-178, 491, 134]],
+      ["2044 North Conker Avenue", [340, 440, 146]],
+      ["2868 Hillcrest Avenue", [-765, 618, 138]],
+      ["2862 Hillcrest Avenue", [-680, 593, 140]],
+      ["3677 Whispymound Drive", [124, 552, 182]],
+      ["2117 Milton Road", [-564, 689, 152]],
+      ["2866 Hillcrest Avenue", [-743, 590, 141]],
+      ["2874 Hillcrest Avenue", [-861, 685, 146]],
+      ["2113 Mad Wayne Thunder Drive", [-1292, 441, 94]],
+      ["2045 North Conker Avenue", [370, 417, 137]],
+      ["Eclipse Towers, Penthouse Suite 1", [-773, 311, 85]],
+      ["Eclipse Towers, Penthouse Suite 2", [-773, 311, 85]],
+      ["Eclipse Towers, Penthouse Suite 3", [-773, 311, 85]]
+     ]
+    },
+    {
+     "name": "Casino penthouse",
+     "places": [
+      ["The Diamond Penthouse", [925, 45, 81]]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Garages and hangars",
+   "color": "#7fd6e0",
+   "kinds": [
+    {
+     "name": "Garages",
+     "places": [
+      ["0120 Murrieta Heights", [964, -1034, 40]],
+      ["Unit 14 Popular St", [894, -886, 26]],
+      ["Unit 2 Popular St", [821, -924, 25]],
+      ["331 Supply St", [760, -760, 26]],
+      ["Unit 1 Olympic Fwy", [845, -1164, 24]],
+      ["0754 Roy Lowenstein Blvd", [526, -1605, 28]],
+      ["12 Little Bighorn Ave", [572, -1571, 27]],
+      ["Unit 124 Popular St", [722, -1191, 23]],
+      ["0552 Roy Lowenstein Blvd", [498, -1494, 28]],
+      ["0432 Davis Ave", [480, -1550, 28]],
+      ["142 Paleto Blvd", [-69, 6426, 30]],
+      ["1 Strawberry Ave", [-247, 6240, 30]],
+      ["1932 Grapeseed Ave", [2554, 4668, 33]],
+      ["1920 Senora Way", [2461, 1589, 32]],
+      ["2000 Great Ocean Highway", [-2203, 4244, 47]],
+      ["197 Route 68", [218, 2602, 45]],
+      ["870 Route 68 Approach", [186, 2786, 45]],
+      ["1200 Route 68", [642, 2792, 41]],
+      ["8754 Route 68", [-1131, 2701, 18]],
+      ["1905 Davis Ave", [-11, -1647, 28]],
+      ["1623 South Shambles St", [1024, -2398, 29]],
+      ["4531 Dry Dock St", [871, -2232, 30]],
+      ["1337 Exceptionalists Way", [-664, -2380, 13]],
+      ["Unit 76 Greenwich Parkway", [-1089, -2235, 12]],
+      ["Garage Innocence Blvd", [-343, -1469, 30]],
+      ["634 Blvd Del Perro", [-1242, -260, 38]],
+      ["0897 Mirror Park Blvd", [900, -148, 76]]
+     ]
+    },
+    {
+     "name": "Vehicle warehouses",
+     "places": [
+      ["La Puerta", [-632, -1779, 23]],
+      ["La Mesa", [1008, -1855, 30]],
+      ["Davis", [-72, -1821, 26]],
+      ["Strawberry", [37, -1284, 28]],
+      ["Murrieta Heights", [1213, -1251, 35]],
+      ["Cypress Flats", [809, -2222, 29]],
+      ["El Burro Heights", [1755, -1649, 112]],
+      ["Elysian Island", [144, -3006, 6]],
+      ["LSIA", [-521, -2197, 5]],
+      ["LSIA", [-1161, -2164, 12]]
+     ]
+    },
+    {
+     "name": "Hangars",
+     "places": [
+      ["LSIA Hangar 1", [-1153, -3412, 13]],
+      ["LSIA Hangar A17", [-1396, -3268, 13]],
+      ["Fort Zancudo Hangar A2", [-2020, 3159, 32]],
+      ["Fort Zancudo Hangar 3497", [-1877, 3110, 32]],
+      ["Fort Zancudo Hangar 3499", [-2469, 3277, 32]]
+     ]
+    },
+    {
+     "name": "Auto shops",
+     "places": [
+      ["La Mesa", [759, -675, 28]],
+      ["Strawberry", [-145, -1341, 29]],
+      ["Burton", [-171, -31, 51]],
+      ["Rancho", [232, -1876, 25]],
+      ["Mission Row", [489, -897, 25]]
+     ]
+    },
+    {
+     "name": "Arena workshop",
+     "places": [
+      ["Maze Bank Arena", [-372, -1876, 20]]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Businesses",
+   "color": "#ff8159",
+   "kinds": [
+    {
+     "name": "Cargo warehouses",
+     "places": [
+      ["Pacific Bait Storage", [58, -2561, 5]],
+      ["White Widow Garage", [-1083, -1255, 4]],
+      ["Celltowa Unit", [900, -1030, 34]],
+      ["Convenience Store Lockup", [248, -1951, 22]],
+      ["Foreclosed Garage", [-405, 190, 81]],
+      ["Xero Gas Factory", [-1048, -2017, 12]],
+      ["Derriere Lingerie Backlot", [-1268, -818, 16]],
+      ["Bilgeco Warehouse", [-879, -2732, 13]],
+      ["Pier 400 Utility Building", [274, -3004, 5]],
+      ["GEE Warehouse", [1567, -2138, 77]],
+      ["LS Marine Building 3", [-314, -2722, 5]],
+      ["Railyard Warehouse", [497, -635, 24]],
+      ["Fridgit Annexe", [-546, -1775, 21]],
+      ["Disused Factory Outlet", [-308, -1365, 30]],
+      ["Discount Retail Unit", [366, 333, 102]],
+      ["Logistics Depot", [921, -1556, 30]],
+      ["Darnell Bros Warehouse", [746, -883, 24]],
+      ["Wholesale Furniture", [1042, -2178, 30]],
+      ["Cypress Warehouses", [1014, -2515, 27]],
+      ["West Vinewood Backlot", [-272, 193, 85]],
+      ["Old Power Station", [550, -1930, 24]],
+      ["Walker & Sons Warehouse", [127, -2200, 5]]
+     ]
+    },
+    {
+     "name": "Biker businesses",
+     "places": [
+      ["Paleto Bay Meth Lab", [53, 6339, 30]],
+      ["Mount Chiliad Weed Farm", [417, 6521, 27]],
+      ["Paleto Bay Cocaine Lockup", [52, 6486, 30]],
+      ["Paleto Bay Counterfeit Cash Factory", [-414, 6172, 30]],
+      ["Paleto Bay Forgery Office", [-164, 6335, 31]],
+      ["El Burro Heights Meth Lab", [1455, -1652, 66]],
+      ["Downtown Vinewood Weed Farm", [102, 175, 104]],
+      ["Morningwood Cocaine Lockup", [-1463, -382, 38]],
+      ["Vespucci Canals Counterfeit Cash Factory", [-1171, -1381, 4]],
+      ["Textile City Forgery Office", [299, -759, 28]],
+      ["Senora Desert Meth Lab", [202, 2462, 55]],
+      ["San Chianski Weed Farm", [2848, 4450, 48]],
+      ["Zancudo River Cocaine Lockup", [388, 3585, 32]],
+      ["Senora Desert Counterfeit Cash Factory", [637, 2785, 41]],
+      ["Grapeseed Forgery Office", [1657, 4852, 41]],
+      ["Terminal Meth Lab", [1181, -3114, 5]],
+      ["Elysian Island Weed Farm", [137, -2473, 5]],
+      ["Elysian Island Cocaine Lockup", [-253, -2591, 5]],
+      ["Cypress Flats Counterfeit Cash Factory", [671, -2668, 5]],
+      ["Elysian Island Forgery Office", [-332, -2779, 4]]
+     ]
+    },
+    {
+     "name": "Clubhouses",
+     "places": [
+      ["Rancho", [254, -1809, 26]],
+      ["Del Perro Beach", [-1472, -920, 9]],
+      ["Pillbox Hill", [39, -1027, 29]],
+      ["Great Chaparral", [47, 2790, 57]],
+      ["Paleto Bay", [-342, 6065, 30]],
+      ["Sandy Shores", [1738, 3709, 33]],
+      ["La Mesa", [940, -1459, 30]],
+      ["Downtown Vinewood", [190, 310, 104]],
+      ["Hawick", [-22, -191, 52]],
+      ["Grapeseed", [2472, 4110, 37]],
+      ["Paleto Bay", [-39, 6421, 31]],
+      ["Vespucci Beach", [-1135, -1569, 3]]
+     ]
+    },
+    {
+     "name": "Bunkers",
+     "places": [
+      ["Grand Senora Oilfields", [493, 3014, 40]],
+      ["Grand Senora Desert", [850, 3022, 40]],
+      ["Route 68", [40, 2931, 55]],
+      ["Farmhouse", [1572, 2226, 77]],
+      ["Smoke Tree Road", [2110, 3326, 44]],
+      ["Thomson Scrapyard", [2489, 3162, 48]],
+      ["Grapeseed", [1801, 4705, 39]],
+      ["Paleto Forest", [-756, 5944, 19]],
+      ["Raton Canyon", [-389, 4340, 55]],
+      ["Lago Zancudo", [-3031, 3334, 9]],
+      ["Chumash", [-3158, 1377, 16]]
+     ]
+    },
+    {
+     "name": "Nightclubs",
+     "places": [
+      ["La Mesa", [757, -1332, 26]],
+      ["Mission Row", [345, -978, 29]],
+      ["Strawberry", [-121, -1260, 28]],
+      ["West Vinewood", [6, 221, 107]],
+      ["Cypress Flats", [871, -2100, 29]],
+      ["LSIA", [-677, -2458, 13]],
+      ["Elysian Island", [195, -3167, 5]],
+      ["Downtown Vinewood", [371, 252, 103]],
+      ["Del Perro", [-1285, -652, 26]],
+      ["Vespucci Canals", [-1175, -1153, 5]]
+     ]
+    },
+    {
+     "name": "Facilities",
+     "places": [
+      ["Grand Senora Desert", [1273, 2835, 48]],
+      ["Route 68", [34, 2621, 85]],
+      ["Sandy Shores", [2756, 3907, 44]],
+      ["Mount Gordo", [3390, 5509, 25]],
+      ["Paleto Bay", [19, 6825, 14]],
+      ["Lago Zancudo", [-2229, 2399, 11]],
+      ["Zancudo River", [-3, 3344, 40]],
+      ["Ron Alternates Wind Farm", [2086, 1761, 103]],
+      ["Land Act Reservoir", [1865, 269, 163]]
+     ]
+    },
+    {
+     "name": "Arcades",
+     "places": [
+      ["Pixel Pete's, Paleto Bay", [-247, 6213, 31]],
+      ["Wonderama, Grapeseed", [1696, 4785, 41]],
+      ["Warehouse, Davis", [-116, -1773, 29]],
+      ["Eight-Bit, West Vinewood", [-599, 280, 81]],
+      ["Insert Coin, Rockford Hills", [-1271, -305, 36]],
+      ["Videogeddon, La Mesa", [758, -816, 25]]
+     ]
+    },
+    {
+     "name": "Offices",
+     "places": [
+      ["Lombank West", [-1582, -558, 34]],
+      ["Maze Bank West", [-1380, -499, 32]],
+      ["Arcadius Business Center", [-118, -606, 35]],
+      ["Maze Bank Tower", [-67, -802, 43]]
+     ]
+    },
+    {
+     "name": "Agencies",
+     "places": [
+      ["Hawick", [357, -80, 66]],
+      ["Rockford Hills", [-1029, -411, 32]],
+      ["Little Seoul", [-615, -736, 27]],
+      ["Vespucci Canals", [-991, -764, 15]]
+     ]
+    }
+   ]
+  }
+ ],
+ "sea": [
+  {
+   "name": "Galaxy Super Yacht",
+   "label": "Yacht",
+   "ship": "yacht",
+   "at": [-2101, -2533],
+   "where": "Anchored off Los Santos International Airport",
+   "fit": "The Aquarius, the top model, with every upgrade"
+  },
+  {
+   "name": "Kosatka submarine",
+   "label": "Kosatka",
+   "ship": "sub",
+   "at": [-2060, -1290],
+   "where": "Moored by Del Perro Pier",
+   "fit": "Sonar station, guided missiles, weapon workshop, Sparrow helicopter and Avisa submersible"
+  }
+ ]
+}
