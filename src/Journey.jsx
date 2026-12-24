@@ -77,9 +77,15 @@ export default function Journey({ story, milestones }) {
             {!now.before && <p className="score"><b>{num(score)}</b> gamerscore{at < last ? " reached" : " today"}</p>}
             <h3>{now.head}</h3>
             <p className="line">{now.text}</p>
-            <ul className="did">
-              {now.did.map(([what, more]) => <li key={what}><b>{what}</b> {more}</li>)}
-            </ul>
+            {now.games ? (
+              <ul className="early-games">
+                {now.games.map(([game, file]) => <li key={game}><img src={`${import.meta.env.BASE_URL}early/${file}.webp`} alt={game} title={game} /></li>)}
+              </ul>
+            ) : (
+              <ul className="did">
+                {now.did.map(([what, more]) => <li key={what}><b>{what}</b> {more}</li>)}
+              </ul>
+            )}
           </div>
           <div className="rail">
             <button onClick={() => { if (!playing && at >= last) go(0); setPlaying(!playing); }}>{playing ? "Pause" : "Play the years"}</button>
