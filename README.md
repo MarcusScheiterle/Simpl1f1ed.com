@@ -4,6 +4,7 @@ Years of gaming in one page: hours, ranks, achievements and what it all cost. Bu
 
 - `npm install`, then `npm start` to work on it and `npm run build` to build into `build/`.
 - Merging to `main` publishes the site to Firebase Hosting.
+- Every pull request gets a preview link, posted on it as a comment. It lasts one day from the latest push, or until the pull request is merged or closed.
 
 ## Updating the numbers
 

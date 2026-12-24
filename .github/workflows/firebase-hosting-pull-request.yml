@@ -1,13 +1,56 @@
-name: Check the build on PR
+name: Preview each PR
 
-on: pull_request
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
 
 permissions:
   contents: read
+  id-token: write # Lets Google verify this workflow, so no key is stored here
+  checks: write
+  pull-requests: write # Lets the preview link be posted on the pull request
+
+concurrency: preview-${{ github.event.number }}
+
+env:
+  GOOGLE_PROJECT_NUMBER: "438103234253"
+  CHANNEL: pr-${{ github.event.number }}
+  # Forks and Dependabot can't sign in to Google, so their builds are only checked.
+  CAN_PREVIEW: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
 
 jobs:
   build_and_preview:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: npm i && npm run build
+      - if: env.CAN_PREVIEW == 'true'
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/${{ env.GOOGLE_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/simpl1f1ed-repo
+          service_account: github-publish@simpl1f1ed-memories.iam.gserviceaccount.com
+      # The link lasts one day from the latest push.
+      - if: env.CAN_PREVIEW == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ github.token }}
+          channelId: ${{ env.CHANNEL }}
+          expires: 1d
+          projectId: simpl1f1ed-memories
+
+  # Merging or closing takes the preview down.
+  remove_preview:
+    if: github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - if: env.CAN_PREVIEW == 'true'
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/${{ env.GOOGLE_PROJECT_NUMBER }}/locations/global/workloadIdentityPools/github/providers/simpl1f1ed-repo
+          service_account: github-publish@simpl1f1ed-memories.iam.gserviceaccount.com
+      - if: env.CAN_PREVIEW == 'true'
+        # The preview may already have expired.
+        continue-on-error: true
+        run: npx --yes firebase-tools@latest hosting:channel:delete "$CHANNEL" --project simpl1f1ed-memories --force
