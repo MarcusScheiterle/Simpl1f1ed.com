@@ -325,7 +325,6 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 .end { --show: .5; --scrim: linear-gradient(rgb(16 39 45 / .3), rgb(16 39 45 / .8) 75%); }
 .end.hero { background: linear-gradient(#15343b, #1c3f46); }
 #finished { --show: .3; }
-#games { --show: .26; }
 @media (max-width: 1240px) { .ranked { --cols: 4; } .best { grid-template-columns: repeat(2, minmax(0, 1fr)); } .levels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .brick h3 { margin-top: 56px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; }
 .brick .chips { margin-top: 18px; }
@@ -338,15 +337,18 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 .done .hours-in { grid-column: 2; }
 .done .share { grid-column: 3; }
 
-.find { display: grid; gap: 6px; margin: 28px 0 0; max-width: 420px; font-weight: 600; }
-.find input { min-height: 48px; padding: 0 14px; border: 1.5px solid var(--teal); border-radius: 4px; background: var(--ground); color: var(--ink); font: inherit; }
-.dossier { position: sticky; top: 0; z-index: 1; margin: 20px 0; padding: 16px 0; background: var(--deep); border-bottom: 1px solid #2c4b51; }
-.dossier h3 { font-size: 26px; line-height: 1.2; margin-bottom: 6px; }
-.titles { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center; font-size: clamp(16px, 1.5vw, 20px); color: #b4cccb; }
-.titles li { min-height: 44px; display: flex; align-items: center; transition: opacity .25s; }
-.titles button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--sand); font-weight: 800; font-size: 1.3em; line-height: 1.15; text-align: left; }
-.titles button:hover, .titles button[aria-pressed=true] { color: var(--coral); }
-.titles .off { opacity: .16; }
+#devices { padding-block: clamp(28px, 3vw, 44px); background: var(--deep); }
+#devices h2, #everything h2 { font-size: clamp(20px, 1.8vw, 24px); }
+#devices ul { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 18px 12px; margin-top: 20px; }
+#devices li { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 14px; line-height: 1.25; font-weight: 600; text-align: center; }
+#devices svg { width: 54px; fill: none; stroke: var(--sand); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Every game, small and quiet. When less motion is asked for, the rows stand still and scroll sideways. */
+#everything { padding-block: 20px 56px; background: var(--deep); color: #c3d6d4; font-size: 17px; font-weight: 500; line-height: 36px; user-select: none; }
+#everything h2 { position: relative; z-index: 1; margin-bottom: 14px; padding-inline: max(5vw, 16px, calc((100vw - 1240px) / 2)); color: var(--ink); }
+.drift { display: flex; overflow-x: auto; scrollbar-width: none; }
+.drift ul { display: flex; flex: none; white-space: nowrap; }
+.drift li { padding-right: 28px; }
 
 .end { padding-block: clamp(56px, 7vw, 96px) 40px; }
 .last { margin-bottom: clamp(56px, 8vw, 110px); }
@@ -358,6 +360,8 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 .end .credits p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; break-inside: avoid; }
 
 @media (max-width: 760px) {
+  #devices ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #devices li:last-child { grid-column: 2; }
   .trip { grid-template-columns: minmax(0, 1fr); }
   /* The number goes above the map, which stays in sight while you tap through the list. */
   .trip { grid-template-rows: none; }
@@ -425,7 +429,6 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
   .rail span:last-child { grid-area: 2 / 3; }
   .done li { grid-template-columns: minmax(0, 1fr); }
   .done .hours-in, .done .share { grid-column: 1; }
-  .dossier { max-height: 42vh; overflow-y: auto; }
 }
 @media (max-width: 460px) {
   .top { gap: 0; justify-content: space-between; }
@@ -445,6 +448,10 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
   .did { margin-top: 10px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  #everything { position: relative; pointer-events: none; }
+  #everything::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--deep), transparent 8% 92%, var(--deep)); }
+  .drift { width: max-content; overflow: visible; animation: pass 400s linear infinite; }
+  .drift:nth-child(even) { animation-direction: reverse; }
   .santos:not(.seen) u { opacity: 0; }
   .seen u { animation: beam .5s cubic-bezier(.2, .8, .2, 1) calc(.9s + var(--i) * 60ms) backwards; }
   .ship svg { animation: float 4s ease-in-out infinite alternate; }
@@ -466,7 +473,7 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
 
   /* Tied to the scroll position. Browsers without it show everything in place. */
   @supports (animation-timeline: view()) {
-    .band h2, .band h3:not(.told h3, .when h3, .tale h3, .dossier h3, .years h3), .record div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+    .band h2, .band h3:not(.told h3, .when h3, .tale h3, .years h3), .record div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
     .best li { --from: -70px; animation: side linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
     .best li:nth-child(even) { --from: 70px; }
     .done li { --from: -90px; animation: side linear both; animation-timeline: view(); animation-range: entry 0% cover 18%; }
@@ -477,6 +484,7 @@ summary { padding: 22px 0; font-weight: 600; cursor: pointer; }
     .on-bg:not(.hero) > .bg > img { animation: settle linear both; animation-timeline: --bg; }
   }
 }
+@keyframes pass { to { transform: translateX(-50%); } }
 @keyframes bob { from { translate: 0 -4px; } to { translate: 0 5px; } }
 @keyframes glint { 0%, 12%, 100% { fill: rgb(255 240 215 / 0); } 5% { fill: rgb(255 240 215 / .5); } }
 @keyframes drift { from { scale: 1; } to { scale: 1.12; } }
