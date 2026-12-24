@@ -1,0 +1,19 @@
+[
+  {"kind": "Apartments and houses", "name": "Eclipse Towers Penthouse Suites 1, 2 and 3, 3655 Wild Oats Drive, 2044 and 2045 North Conker Avenue, 2862, 2868 and 2874 Hillcrest Avenue, 2117 Milton Road", "color": "#ffe0a8", "at": [[-773, 311, 85], [-773, 311, 85], [-773, 311, 85], [-178, 491, 134], [340, 440, 146], [370, 417, 137], [-680, 593, 140], [-765, 618, 138], [-861, 685, 146], [-564, 689, 152]]},
+  {"kind": "Cargo warehouses", "name": "Darnell Bros, Cypress, Walker & Sons, Bilgeco, Logistics Depot", "color": "#ff8159", "at": [[746, -883, 24], [1014, -2515, 27], [127, -2200, 5], [-879, -2732, 13], [921, -1556, 30]]},
+  {"kind": "Biker businesses", "name": "El Burro Heights meth lab, Morningwood cocaine lockup, Vespucci Canals cash factory, Downtown Vinewood weed farm, Textile City forgery office", "color": "#ff8159", "at": [[1455, -1652, 66], [-1463, -382, 38], [-1171, -1381, 4], [102, 175, 104], [299, -759, 28]]},
+  {"kind": "Casino penthouse", "name": "The Diamond", "color": "#ffe0a8", "at": [[925, 45, 81]]},
+  {"kind": "Office", "name": "Maze Bank Tower", "color": "#ff8159", "at": [[-67, -802, 43]]},
+  {"kind": "Agency", "name": "Hawick", "color": "#ff8159", "at": [[357, -80, 66]]},
+  {"kind": "Nightclub", "name": "West Vinewood", "color": "#ff8159", "at": [[6, 221, 107]]},
+  {"kind": "Arcade", "name": "Eight-Bit, West Vinewood", "color": "#ff8159", "at": [[-599, 280, 81]]},
+  {"kind": "Clubhouse", "name": "Hawick", "color": "#ff8159", "at": [[-22, -191, 52]]},
+  {"kind": "Bunker", "name": "Farmhouse", "color": "#ff8159", "at": [[1572, 2226, 77]]},
+  {"kind": "Facility", "name": "Land Act Reservoir", "color": "#ff8159", "at": [[1865, 269, 163]]},
+  {"kind": "Hangar", "name": "Fort Zancudo A2", "color": "#7fd6e0", "at": [[-2020, 3159, 32]]},
+  {"kind": "Auto shop", "name": "La Mesa", "color": "#7fd6e0", "at": [[759, -675, 28]]},
+  {"kind": "Vehicle warehouse", "name": "Strawberry", "color": "#7fd6e0", "at": [[37, -1284, 28]]},
+  {"kind": "Arena workshop", "name": "Maze Bank Arena", "color": "#7fd6e0", "at": [[-372, -1876, 20]]},
+  {"kind": "Yacht", "name": "The Aquarius, off the airport", "ship": "yacht", "color": "#ffffff", "at": [[-2101, -2533]]},
+  {"kind": "Kosatka submarine", "name": "By Del Perro Pier", "ship": "sub", "color": "#ffffff", "at": [[-2060, -1290]]}
+]

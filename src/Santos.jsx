@@ -14,18 +14,26 @@ const WEAVE = 4200; // ms to draw every crossing
 const [SOUTH_TIP, NORTH_TIP] = map.tips;
 
 const at = ([x, y]) => [x - WEST, (NORTH - y) * TILT];
+// A third number is the height above the sea.
 const place = (point) => {
-  const [x, y] = at(point);
+  const [x, ground] = at(point);
+  const y = ground - (point[2] || 0) * LIFT;
   return { left: `${(x / WIDE) * 100}%`, top: `${(y / TALL) * 100}%` };
 };
 
 const PLACES = [
-  ["Los Santos", [150, -900]],
+  ["Los Santos", [2450, -900]],
   ["Mount Chiliad", [500, 5050]],
   ["Paleto Bay", [-900, 6500]],
   ["Sandy Shores", [2000, 3500]],
   ["Fort Zancudo", [-2150, 2850]],
 ];
+
+// Side views, bow to the right.
+const SHIPS = {
+  yacht: "M2 17H62L54 26H8ZM10 15V11H46L51 15ZM14 9V6H38L42 9ZM20 4V1.5H31L34 4Z",
+  sub: "M2 14L7 11.5H57Q62 13 62 17Q62 22 55 23H12L6 20L2 24ZM27 10L29 4H38L39 10ZM32 3V0H34V3Z",
+};
 
 const LAND = map.rows.map((runs, r) => runs.map(([start, code]) => {
   const y = (NORTH - (map.north - r * map.dy)) * TILT;
@@ -150,8 +158,8 @@ function drawCars(ctx, scale, paths, now) {
   }
 }
 
-// Los Santos and Blaine County, with one line drawn from tip to tip for every crossing.
-export default function Santos({ trips, onCount }) {
+// Los Santos and Blaine County, with one line from tip to tip for every crossing and a pin on every property owned.
+export default function Santos({ trips, onCount, owned, lit }) {
   const box = useRef(null);
   const tell = useRef(onCount);
   tell.current = onCount;
@@ -176,7 +184,7 @@ export default function Santos({ trips, onCount }) {
       const goal = Math.round(trips * part ** 2.4);
       woven.globalCompositeOperation = "lighter";
       for (; done < goal; done += 1) drawRoute(woven, scale, paths[done], done);
-      tell.current(goal);
+      tell.current?.(goal);
       if (!still) drawCars(cars, scale, paths, clock);
     };
     const tick = (now) => {
@@ -202,17 +210,33 @@ export default function Santos({ trips, onCount }) {
     const eyes = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(frame);
       last = 0;
+      if (e.isIntersecting) box.current.classList.add("seen"); // the pins come up with the land
       if (e.isIntersecting && !still) frame = requestAnimationFrame(tick);
     }, { threshold: 0.25 });
     eyes.observe(box.current);
     return () => { cancelAnimationFrame(frame); size.disconnect(); eyes.disconnect(); };
   }, [trips]);
 
+  const homes = owned.filter(({ ship }) => !ship);
+  const ships = owned.filter(({ ship }) => ship);
+  // Homes in the same building share a pin. The pins come up from the south to the north.
+  const pins = homes.flatMap(({ kind, color, at: spots }) => [...new Map(spots.map((spot) => [String(spot), spot])).values()]
+    .map((spot) => ({ kind, color, spot }))).sort((a, b) => a.spot[1] - b.spot[1]);
+  const alone = lit && !lit.ship && lit.at.length === 1;
+  const state = (kind) => (lit ? (lit.kind === kind ? "lit" : "off") : "");
+  const label = `Map of Los Santos and Blaine County, crossed by ${trips.toLocaleString("en-US")} lines from the airport in the south to the cape north of Paleto Bay, with a light on every property owned, a yacht off the airport and a submarine by Del Perro Pier`;
   return (
-    <div className="santos" ref={box} role="img" aria-label={`Map of Los Santos and Blaine County, crossed by ${trips.toLocaleString("en-US")} lines from the airport in the south to the cape north of Paleto Bay`} style={{ aspectRatio: `${WIDE} / ${TALL}` }}>
+    <div className="santos" ref={box} role="img" aria-label={label} style={{ aspectRatio: `${WIDE} / ${TALL}` }}>
       <canvas /><canvas /><canvas />
       {PLACES.map(([name, point]) => <span key={name} style={place(point)}>{name}</span>)}
       {map.tips.map((tip) => <i key={tip} style={place(tip)} />)}
+      {pins.map(({ kind, color, spot }, i) => <u key={`${kind} ${spot}`} className={state(kind)} style={{ ...place(spot), "--pin": color, "--i": i }} />)}
+      {ships.map(({ kind, ship, at: [spot] }) => (
+        <span className={`ship ${state(kind)}`} key={kind} style={place(spot)}>
+          <svg viewBox="0 0 64 28" aria-hidden="true"><path d={SHIPS[ship]} /></svg>{kind.split(" ")[0]}
+        </span>
+      ))}
+      {alone && <span className="name" style={{ ...place(lit.at[0]), "--slide": `${-100 * Math.min(1, Math.max(0, at(lit.at[0])[0] / WIDE))}%` }}>{lit.kind}</span>}
     </div>
   );
 }
