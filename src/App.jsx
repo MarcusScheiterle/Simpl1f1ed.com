@@ -3,6 +3,7 @@ import Bg from "./Bg";
 import Mark from "./Mark";
 import Days from "./Days";
 import Devices from "./Devices";
+import Everything from "./Everything";
 import Journey from "./Journey";
 import Climb from "./Climb";
 import Ranks from "./Ranks";
@@ -81,6 +82,7 @@ export default function App() {
         </section>
         <Devices />
         <Worlds games={hours.games} />
+        <Everything />
       </main>
 
       <footer className="hero band end on-bg">
