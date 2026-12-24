@@ -2,6 +2,7 @@ import React from "react";
 import Bg from "./Bg";
 import Mark from "./Mark";
 import Days from "./Days";
+import Devices from "./Devices";
 import Journey from "./Journey";
 import Climb from "./Climb";
 import Ranks from "./Ranks";
@@ -9,7 +10,6 @@ import Gta from "./Gta";
 import Hours from "./Hours";
 import Cost from "./Cost";
 import Worlds from "./Worlds";
-import Titles from "./Titles";
 import cost from "./data/cost.json";
 import finished from "./data/finished.json";
 import gta from "./data/gta.json";
@@ -18,7 +18,6 @@ import milestones from "./data/milestones.json";
 import profile from "./data/profile.json";
 import ranks from "./data/ranks.json";
 import story from "./data/story.json";
-import titles from "./data/titles.json";
 import { day, num } from "./util";
 
 const NOT_IN_LOGO = ["Garry’s Mod", "Stronghold Kingdoms"];
@@ -40,7 +39,6 @@ export default function App() {
           <a href="#gta">GTA V</a>
           <a href="#cost">Cost</a>
           <a href="#ranks">Ranks</a>
-          <a href="#games">Games</a>
           <a href="#worlds">Worlds</a>
         </nav>
         <div className="split">
@@ -81,7 +79,7 @@ export default function App() {
           </ol>
           <p>Another {profile.ultraRare} single achievements are ones that fewer than 1% of players have.</p>
         </section>
-        <Titles titles={titles} milestones={milestones} ranks={ranks} finished={finished} hours={hours.games} />
+        <Devices />
         <Worlds games={hours.games} />
       </main>
 
