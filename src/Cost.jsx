@@ -30,7 +30,7 @@ export default function Cost({ data, hours }) {
         <strong>{cents(data.kept, hours)}</strong>
         <div>
           <p>That is ${num(data.kept)} over the {num(hours)} hours that Xbox, Steam and Valorant kept.</p>
-          <p>Everything together, with phone games, Nintendo and Xbox 360 discs whose hours nobody kept, comes to <b>about ${about(data.total)}</b>. ${num(data.recorded)} of that is on record. The rest is an estimate: Xbox Live before 2020, three months of Humble Monthly, two Shark Cards from memory, and what each game with no receipt sold for when it was first played.</p>
+          <p>Everything together, with phone games, Nintendo and Xbox 360 discs whose hours nobody kept, comes to <b>about ${about(data.total)}</b>. ${num(data.recorded)} of that is on record. The rest is an estimate: Xbox Live before 2020, three months of Humble Monthly, two Shark Cards and some Minecraft server donations from memory, and what each game with no receipt sold for when it was first played.</p>
         </div>
       </div>
       <h3>The price of an hour, game by game</h3>
@@ -65,7 +65,7 @@ export default function Cost({ data, hours }) {
             </button>
           ))}
         </div>
-        <p className="fine">Another ${num(data.undated)} has no date: six Xbox 360 games and two GTA V Shark Cards.</p>
+        <p className="fine">Another ${num(data.undated)} has no date: six Xbox 360 games, two GTA V Shark Cards and some Minecraft server donations.</p>
       </div>
     </section>
   );
