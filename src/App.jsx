@@ -87,6 +87,11 @@ export default function App() {
 
       <footer className="hero band end on-bg">
         <Bg id="end" />
+        <div className="last">
+          <h2>It did not matter.</h2>
+          <p>This was my life, {days} days of it. I loved the time, and the memories will always be fond. But it gave me very little, and as an adult I am not happy with it.</p>
+          <p>These numbers are all that is left, and they mean nothing. Spend less time on games than I did.</p>
+        </div>
         <p>Xbox history from <a href={profile.source}>TrueAchievements</a>, the Xbox profile, Steam and stat trackers, read on {day(profile.readOn)}.</p>
         <p>This is a personal, non-commercial fan site. It is not official, and none of the companies named here endorse, sponsor or are affiliated with it. Pictures and rank icons come from the games, not from this account, and belong to the games’ makers.</p>
         <div className="credits">
