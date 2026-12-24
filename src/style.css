@@ -114,6 +114,8 @@ button.tile:hover img { transform: scale(1.05); }
 .tale h3 { margin-top: 18px; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.06; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; max-width: 18ch; }
 .did { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 28px; max-width: 900px; margin-top: 24px; font-size: var(--body); line-height: 1.4; }
 .early-games { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; max-width: min(860px, 100vh); margin-top: 20px; }
+/* The covers need more room than three lines of text, so the year gives some up. */
+@media (min-height: 761px) { .tale:has(.early-games) h2 { font-size: min(clamp(84px, 15.5vw, 224px), 19vh); } }
 .early-games img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 .did li { padding-top: 10px; border-top: 2px solid var(--coral); }
 .did b { display: block; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
