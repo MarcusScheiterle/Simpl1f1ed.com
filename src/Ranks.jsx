@@ -10,7 +10,7 @@ export default function Ranks({ ranked, top, levels, peaks }) {
     <section id="ranks" className="deep brick">
       <div className="band on-bg">
         <Bg id="apex" />
-        <h2>Ranks earned</h2>
+        <h2>Ranks</h2>
         <ul className="ranked">
           {ranked.map((r) => (
             <li key={r.game}>
@@ -24,7 +24,7 @@ export default function Ranks({ ranked, top, levels, peaks }) {
       </div>
       <div className="band on-bg">
         <Bg id="splitgate" />
-        <h3>Among the best</h3>
+        <h3>Top percentages</h3>
         <ul className="best">
           {top.map((t) => (
             <li key={t.game}>
